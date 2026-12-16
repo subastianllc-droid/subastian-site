@@ -113,6 +113,13 @@
   .field input{width:100%; font:16px Inter,sans-serif; padding:11px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink);}
   .field input:focus{outline:2px solid var(--accent); outline-offset:1px;}
   .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .welcome-link{display:flex; align-items:center; gap:14px; margin:16px 0; padding:14px 16px; border:1px solid var(--line); border-radius:14px; color:var(--ink); text-decoration:none;}
+  .welcome-link[hidden]{display:none;}
+  .welcome-link:hover{border-color:var(--accent);}
+  .welcome-link b{display:block; font-size:16.5px; line-height:1.35;}
+  .welcome-link small{display:block; font-size:14.5px; color:var(--ink-soft); margin-top:2px;}
+  .wl-disc{flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:#E9B949; color:#15102b;}
+  .wl-disc svg{width:18px; height:18px; margin-left:3px;}
   .msg{font-size:16px; color:var(--ink); margin-top:12px; font-weight:500;}
 
   /* plan */
@@ -240,6 +247,12 @@
           <ol id="leakList" style="margin:6px 0 0; padding-left:20px; color:var(--ink-soft); font-size:16.5px"></ol>
         </div>
       </div>
+
+      <!-- Daniel's welcome video: new tab, so the report stays open -->
+      <a class="welcome-link noprint" id="welcomeLink" href="/welcome/?src=leak_test" target="_blank" rel="noopener" hidden>
+        <span class="wl-disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span><b>You're on the founding roster. Watch my welcome (0:37)</b><small>Opens in a new tab, so your report stays here. Made with an AI-generated version of me.</small></span>
+      </a>
 
       <!-- unlocked plan (also the printable page) -->
       <div class="card accent" id="plan" hidden>
@@ -615,6 +628,7 @@
         $('refLink').value = window.subShareLink(code);
         $('refCard').hidden = false;
       }
+      $('welcomeLink').hidden = !ok;
       $('planMsg').textContent = ok
         ? 'You’re on the founding roster, and a copy of this report is on its way to your inbox.'
         : 'Your report is below. Your signup may not have gone through, so email ' + FOUNDER + ' and we’ll add you by hand.';

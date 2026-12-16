@@ -129,6 +129,19 @@
   /** Personal share link for a referral code. */
   window.subShareLink = function (code) { return 'https://subastian.us/?r=' + code; };
 
+  /**
+   * After a signup: go to the welcome page (Daniel's video and the next steps).
+   * The member's referral code travels in sessionStorage, not the URL, so a copied
+   * address never carries someone else's share link. The short delay lets analytics send.
+   */
+  window.subWelcome = function (code, from) {
+    try {
+      if (code) sessionStorage.setItem('sub_my_code', code);
+      else sessionStorage.removeItem('sub_my_code');
+    } catch (e) {}
+    setTimeout(function () { location.href = '/welcome/?src=' + encodeURIComponent(from); }, 700);
+  };
+
   /** Roster size, or null until it passes 100 (the database hides smaller numbers). */
   window.subRosterCount = function () {
     return fetch(SUPABASE_URL + '/rest/v1/rpc/roster_count', {

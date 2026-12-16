@@ -62,6 +62,13 @@
   .btn-gold:hover{filter:brightness(1.07);}
   .btn-line{display:inline-block; color:#fff; text-decoration:none; font-weight:600; font-size:16px; border-radius:10px; padding:12px 18px; border:1px solid rgba(255,255,255,.3);}
   .btn-line:hover{border-color:#fff;}
+  .share{margin-top:28px; padding:16px; border:1px solid rgba(233,185,73,.4); border-radius:14px; background:rgba(24,20,44,.6);}
+  .share b{display:block; font-size:16.5px;}
+  .share p{margin:4px 0 12px; color:var(--soft); font-size:16px;}
+  .share .row{display:flex; gap:8px; flex-wrap:wrap;}
+  .share input{flex:1; min-width:200px; font:500 15.5px 'IBM Plex Mono',monospace; padding:11px 12px; border-radius:8px; border:1px solid var(--line); background:var(--stage); color:var(--ink);}
+  .share button{font:600 16px 'Inter',sans-serif; padding:11px 16px; border-radius:8px; border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; cursor:pointer;}
+  .share button:hover{border-color:#fff;}
   .note{margin-top:22px; font-size:15px; color:var(--faint); max-width:56ch;}
 
   @media (max-width:820px){
@@ -103,6 +110,11 @@
       <a class="btn-gold" href="/leak-test/?src=welcome">Take the 60-second Leak Test</a>
       <a class="btn-line" href="/bonus/">Get your free bonus</a>
     </div>
+    <div class="share" id="share" hidden>
+      <b>Get the $9 Audit Kit free</b>
+      <p>When 3 people join through your link, we email it to you.</p>
+      <div class="row"><input id="shareLink" readonly aria-label="Your personal share link"><button type="button" id="shareCopy">Copy link</button></div>
+    </div>
     <p class="note">This welcome uses an AI-generated version of me. Subastian is in active development, not a live product yet.</p>
   </div>
 </main>
@@ -111,6 +123,20 @@
     var v=document.getElementById('welcome'), b=document.getElementById('playBtn');
     b.addEventListener('click',function(){ v.controls=true; b.hidden=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); try{window.posthog&&posthog.capture('welcome_video_play');}catch(e){} });
     v.addEventListener('ended',function(){ try{window.posthog&&posthog.capture('welcome_video_complete');}catch(e){} });
+
+    // Share link: only right after a signup in this tab (roster.js, subWelcome).
+    var code=''; try{ code=sessionStorage.getItem('sub_my_code')||''; }catch(e){}
+    if(/^[a-z0-9]{8}$/.test(code)){
+      var link=document.getElementById('shareLink'), copy=document.getElementById('shareCopy');
+      link.value='https://subastian.us/?r='+code;
+      document.getElementById('share').hidden=false;
+      copy.addEventListener('click',function(){
+        if(window.subTrack) subTrack('referral_link_copy',{form:'welcome'});
+        var ok=function(){ copy.textContent='Copied'; };
+        if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(link.value).then(ok,function(){ link.select(); }); }
+        else { link.select(); }
+      });
+    }
   })();
 </script>
 </body>

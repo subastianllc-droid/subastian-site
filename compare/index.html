@@ -160,10 +160,11 @@
     var p = window.subRoster ? subRoster({ email: email, form: form.getAttribute('data-form'), work_type: (form.getAttribute('data-work') || null) }) : Promise.resolve(null);
     p.then(function(code){
       if(code){
-        msg.innerHTML = 'You\u2019re on the founding roster. Your share link: <code></code>';
-        msg.querySelector('code').textContent = window.subShareLink(code);
+        msg.innerHTML = 'You\u2019re on the founding roster! Taking you to your welcome\u2026 <a href="/welcome/">Go now</a>';
         if(window.subTrack) subTrack('roster_signup', { form: form.getAttribute('data-form'), work_type: (form.getAttribute('data-work') || null), has_share_code: true });
         form.reset();
+        if(window.subWelcome) subWelcome(code, form.getAttribute('data-form'));
+        else location.href = '/welcome/';
       } else {
         msg.textContent = 'That didn\u2019t go through. Email daniel@subastian.us and we\u2019ll add you by hand.';
       }

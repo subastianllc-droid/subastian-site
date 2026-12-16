@@ -477,9 +477,6 @@
   .kit-list li::before{ content:"✓"; position:absolute; left:0; color:var(--money); font-weight:700; }
   .kit-buy{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:24px; }
   .kit-fine{ font-size:15px; color:var(--ink-faint); margin:12px 0 0; }
-  .ref-box{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
-  .ref-box input{ flex:1; min-width:200px; font:500 15.5px 'IBM Plex Mono',monospace; padding:9px 10px; border-radius:8px; border:1px solid currentColor; background:transparent; color:inherit; }
-  .ref-box button{ font:600 15.5px Inter,sans-serif; padding:9px 14px; border-radius:8px; border:1px solid currentColor; background:transparent; color:inherit; cursor:pointer; }
   @media (max-width:760px){
     .promise{ grid-template-columns:1fr 1fr; }
     .kit-grid{ grid-template-columns:1fr; gap:24px; }
@@ -1102,7 +1099,7 @@ if (Date.now() >= Date.UTC(2026, 11, 1, 7)) { document.currentScript.previousEle
   };
 
   var confirmHtml = {
-    sent: 'You’re on the founding roster! <a href="/bonus/">Get your free bonus: the Free Trial Tracker and Cancel &amp; Refund Scripts</a>.',
+    sent: 'You’re on the founding roster! Taking you to your welcome… <a href="/welcome/?src=home">Go now</a>',
     mail: 'Your email app should have opened with your details filled in — hit send there and you’re on the founding roster. '
         + 'Nothing opened? Email <a href="mailto:' + FOUNDER + '">' + FOUNDER + '</a> and we’ll add you by hand.'
   };
@@ -1215,25 +1212,12 @@ if (Date.now() >= Date.UTC(2026, 11, 1, 7)) { document.currentScript.previousEle
           return;
         }
         show(confirmHtml.sent);
-        if(code){
-          var box = document.createElement('div');
-          box.innerHTML = '<p style="margin:12px 0 0"><b>Get the $9 Audit Kit free:</b> when 3 people join through your link, we email it to you.</p>'
-            + '<div class="ref-box"><input readonly aria-label="Your personal share link"><button type="button">Copy link</button></div>';
-          var input = box.querySelector('input'), copy = box.querySelector('button');
-          // Set the default too: this box sits inside the form, and form.reset() below would blank it.
-          input.setAttribute('value', window.subShareLink(code));
-          input.value = window.subShareLink(code);
-          copy.addEventListener('click', function(){
-            if(window.subTrack) subTrack('referral_link_copy', { form: 'home' });
-            var ok = function(){ copy.textContent = 'Copied'; };
-            if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(input.value).then(ok, function(){ input.select(); }); }
-            else { input.select(); }
-          });
-          confirmMsg.appendChild(box);
-        }
         if(window.subTrack) subTrack('roster_signup', { form: 'home', niche: niche, work_type: WORK[niche] || null, plan: PLAN || null, referral_code: REF || null, has_share_code: !!code });
         form.reset();
         setPlan('');
+        // The welcome page has the video, the share link and the free bonus.
+        if(window.subWelcome) subWelcome(code, 'home');
+        else location.href = '/welcome/?src=home';
       }).then(function(){
         submitting = false;
         if(btn){ btn.disabled = false; btn.textContent = label; }

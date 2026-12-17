@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://lmsqueezy.com https://assets.lemonsqueezy.com https://cdn.promotekit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://yhasuhzqykikacwezwyu.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://script.google.com https://script.googleusercontent.com https://lmsqueezy.com https://*.lemonsqueezy.com https://promotekit.com https://*.promotekit.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Done-for-You Software Subscription Audit | Subastian</title>
-<meta name="description" content="I audit your software and subscription spending and send a clear savings report in 3 business days. $49, one time.">
+<title>Software Subscription Audit, Done for You: $49 | Subastian</title>
+<meta name="description" content="Send a list of your AI and software tools and get a report on what to cancel, what to keep and what renews next. $49, full refund if no savings are found.">
 
 <link rel="canonical" href="https://subastian.us/audit-service/">
 <meta name="author" content="Subastian, LLC">
@@ -132,10 +132,39 @@
   .final .btn-cta{padding:13px 22px; font-size:16.5px;}
   .final .hint{margin-top:14px;}
   .sticky-buy{display:none; position:fixed; left:0; right:0; bottom:0; z-index:60; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--line); box-shadow:0 -8px 24px -16px rgba(0,0,0,.5); transition:transform .2s ease;}
-  .sticky-buy.hidden{transform:translateY(110%);}
+  .sticky-buy.hidden{transform:translateY(110%); visibility:hidden;}
   .sticky-buy .btn-cta{display:block; width:100%; text-align:center; padding:13px 18px; font-size:16.5px;}
   
 .copy-addr{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+
+  /* sales page */
+  .wide{max-width:1040px; margin:0 auto; padding:0 28px;}
+  .ahero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:56px; align-items:center; padding:24px 0 16px;}
+  .ahero h1{font-size:clamp(32px,4.6vw,50px); line-height:1.08; margin:0; text-wrap:balance;}
+  .lede{font-size:18px; margin:20px 0 26px; max-width:46ch;}
+  .btn-big{font-size:18px; font-weight:700; padding:15px 26px; border-radius:10px;}
+  .btn-big:focus-visible,.txt:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+  .under{font-size:15.5px; color:var(--ink-soft); margin:14px 0 0;}
+  .report{border:1px solid var(--line); border-radius:16px; background:var(--surface); overflow:hidden; box-shadow:0 30px 60px -40px rgba(84,22,158,.55); margin:0;}
+  .report .cap{display:flex; justify-content:space-between; gap:12px; padding:13px 18px; background:#54169E; color:#fff; font-weight:600; font-size:15px;}
+  .report .cap span:last-child{font-weight:500; opacity:.85;}
+  .report .save{padding:18px; border-bottom:1px solid var(--line);}
+  .report .save b{display:block; font:800 38px/1.1 'Plus Jakarta Sans',sans-serif; color:var(--ink);}
+  .report .save span{font-size:15.5px; color:var(--ink-soft);}
+  .report ul{list-style:none; margin:0; padding:0;}
+  .report li{display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:12px 18px; margin:0; border-bottom:1px solid var(--line); font-size:16px;}
+  .report li b{color:var(--ink); font-weight:600;} .report li em{font-style:normal; font-weight:600; color:var(--ink);}
+  .report li small{grid-column:1/-1; font-size:14.5px; color:var(--ink-soft);}
+  .report figcaption{padding:12px 18px; font-size:14.5px; color:var(--ink-soft);}
+  .band{background:var(--bg-band); margin-top:56px; padding:44px 0;} .band .wrap p:last-child{margin-bottom:0;}
+  .h2b{font-size:clamp(24px,3vw,31px); font-weight:800; letter-spacing:-.015em; margin:0 0 16px; text-wrap:balance;}
+  .offer{border:2px solid var(--accent); border-radius:16px; background:var(--surface); padding:28px;}
+  .offer .amt{font:800 46px/1 'Plus Jakarta Sans',sans-serif; color:var(--ink); margin:0 0 6px;}
+  .me{display:grid; grid-template-columns:112px 1fr; gap:20px; align-items:start;} .me img{width:112px; height:112px; object-fit:cover; object-position:50% 20%; border-radius:14px;}
+  .qa details{border-bottom:1px solid var(--line); padding:14px 0;} .qa summary{cursor:pointer; font-weight:600; font-size:17px; color:var(--ink);} .qa p{margin:10px 0 2px;}
+  main{padding-bottom:96px;}
+  @media (max-width:860px){ .ahero{grid-template-columns:1fr; gap:32px; padding-top:4px;} .wide{padding:0 16px;} .btn-big{display:block; text-align:center;} .sticky-buy{display:block;} }
+  @media (max-width:480px){ .me{grid-template-columns:72px 1fr; gap:14px;} .me img{width:72px; height:72px;} .offer{padding:20px;} }
 </style>
 <script src="/ph.js" defer></script>
 <script async src="https://cdn.promotekit.com/pk.js" data-promotekit="58ac86a9-1df0-4f84-9607-582ccb715f29"></script>
@@ -147,75 +176,82 @@
 
 <header class="topbar">
   <a class="brand" href="/" aria-label="Subastian home"><img class="brand-mark" src="/emblem.png" alt="" width="24" height="24"><span class="wm">SUBA<span>STIAN</span></span></a>
-  <a href="/" class="btn-ghost">&larr; Back to home</a>
+  <a href="/" class="btn-ghost">Home</a>
 </header>
 
 <main>
-  <div class="wrap">
-    <p class="eyebrow">Done-for-you audit</p>
-    <h1>I'll audit your software subscriptions and show you what to cut.</h1>
-    <p class="updated">A clear savings report in 3 business days. No logins or card numbers needed.</p>
-
-    <section id="price">
-      <div class="cards">
-        <div class="card">
-          <h3>$49 &middot; one time</h3>
-          <p>One flat price. <strong>If I can't find any savings, you get a full refund.</strong> I'd love your honest feedback after you read the report.</p>
-          <a class="btn-cta" href="mailto:daniel@subastian.us?subject=Audit%20request&body=Hi%20Daniel%2C%0A%0AI%27d%20like%20a%20software%20subscription%20audit.%0A%0AName%3A%0ABusiness%20or%20role%3A%0ARoughly%20how%20many%20tools/subscriptions%20I%20pay%20for%3A%0AMy%20biggest%20concern%20%28cost%2C%20duplicates%2C%20renewals%29%3A%0ABest%20way%20to%20reach%20me%3A%0A%0A%28I%20understand%20I%20will%20never%20be%20asked%20for%20passwords%20or%20card%20numbers.%29">Request my audit</a>
-          <p class="hint">Button not opening your email? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=daniel%40subastian.us&amp;su=Audit%20request&amp;body=Hi%20Daniel%2C%0A%0AI%27d%20like%20a%20software%20subscription%20audit.%0A%0AName%3A%0ABusiness%20or%20role%3A%0ARoughly%20how%20many%20tools/subscriptions%20I%20pay%20for%3A%0AMy%20biggest%20concern%20%28cost%2C%20duplicates%2C%20renewals%29%3A%0ABest%20way%20to%20reach%20me%3A%0A%0A%28I%20understand%20I%20will%20never%20be%20asked%20for%20passwords%20or%20card%20numbers.%29" target="_blank" rel="noopener">Open it in Gmail</a>, or <button type="button" class="copy-addr" data-copy="daniel@subastian.us">copy daniel@subastian.us</button> and send me a short note.</p>
-          <p class="hint">No payment yet. I reply with what's included, then send a secure payment link only if you want to go ahead. 30-day money-back guarantee.</p>
-        </div>
+  <div class="wide">
+    <div class="ahero">
+      <div>
+        <h1>Find the software you pay for but don't use.</h1>
+        <p class="lede">Send me a list of your AI and software tools. Within 3 business days, I'll send back what to cancel, what to keep and what renews next.</p>
+        <a class="btn-cta btn-big" href="https://buy.stripe.com/aFabJ3a8ObZ24Dx0z3cwg03" data-audit-buy="hero">Get my audit: $49</a>
+        <p class="under"><strong>No savings found? You get a full refund.</strong><br>No logins. No bank access. One payment.</p>
       </div>
-    </section>
+      <figure class="report">
+        <div class="cap"><span>Sample report</span><span>11 tools checked</span></div>
+        <div class="save"><b>$109 a month</b><span>possible savings, out of $321 a month</span></div>
+        <ul>
+          <li><b>Project tracker B</b><em>$30/mo</em><small>Does the same job as tracker A. Cancel.</small></li>
+          <li><b>Video editor</b><em>$25/mo</em><small>Not opened in 63 days. Pause.</small></li>
+          <li><b>Stock photo site</b><em>$29/mo</em><small>Renews in 18 days for $348. Decide now.</small></li>
+        </ul>
+        <figcaption>Made-up business and numbers, to show the format. <a class="txt" href="/audit-service/sample/">See the full sample</a></figcaption>
+      </figure>
+    </div>
+  </div>
 
+  <div class="band"><div class="wrap">
+    <h2 class="h2b">Small charges hide well.</h2>
+    <p>A free trial turns paid. Two AI tools do the same job. A client leaves, but their seat keeps billing. Each one is small, so nobody checks.</p>
+    <p><strong>The $49 is easy to cover.</strong> Cancel one $5-a-month tool you don't need and you've made it back within 10 months. Everything after that stays with you.</p>
+  </div></div>
+
+  <div class="wrap">
     <section>
-      <h2>What you get</h2>
+      <h2 class="h2b">What you get</h2>
       <ul class="perks">
-        <li><strong>An audit spreadsheet</strong> with every tool and subscription you send me, what each costs per month and per year, and what to keep, review or cancel.</li>
-        <li><strong>A one-page savings summary</strong> in plain English, with the top actions ranked by money saved.</li>
-        <li><strong>A renewal calendar</strong> showing what charges next, so nothing renews by surprise.</li>
-        <li><strong>Duplicate and overlap flags,</strong> where two tools do the same job.</li>
-        <li><strong>An optional 15-minute walkthrough call</strong> to go over the report.</li>
+        <li><strong>A one-page summary.</strong> What to cut first, ranked by money saved.</li>
+        <li><strong>A full list of your tools.</strong> Cost per month and year, marked keep, review or cancel.</li>
+        <li><strong>Overlap flags.</strong> Where two tools do the same job.</li>
+        <li><strong>A renewal calendar.</strong> What charges next, and when.</li>
+        <li><strong>Cancel scripts.</strong> Short messages you can copy and send.</li>
+        <li><strong>A 15-minute call,</strong> if you want to go over it.</li>
       </ul>
-      <p class="hint">Covers up to 30 tools and subscriptions. Need more? Ask and I'll quote it.</p>
-      <p><a href="/audit-service/sample/">See a sample report &rarr;</a> <span class="hint">(made-up business and numbers, to show the format)</span></p>
     </section>
 
     <section>
-      <h2>How it works</h2>
+      <h2 class="h2b">How it works</h2>
       <ol class="steps">
-        <li data-n="1"><strong>Request your audit.</strong> Send a short email with how many tools you pay for and what worries you most. I reply within one business day.</li>
-        <li data-n="2"><strong>Send your list.</strong> Tool name, price, how often it bills, renewal date and when you last used it. A spreadsheet, a screenshot or a pasted list all work. I never need passwords or card numbers.</li>
-        <li data-n="3"><strong>Get your report.</strong> Within 3 business days of receiving your list, you get the spreadsheet, the one-page summary and the renewal calendar.</li>
+        <li data-n="1"><strong>Pay $49.</strong> You'll get a simple template right away.</li>
+        <li data-n="2"><strong>Send your list.</strong> Fill in the template, paste a list or send a screenshot. Up to 30 tools.</li>
+        <li data-n="3"><strong>Get your report.</strong> It arrives within 3 business days of your list.</li>
       </ol>
     </section>
 
-    <section>
-      <h2>Who it's for</h2>
-      <p>Small business owners, freelancers, agencies and affiliate marketers who pay for a lot of tools and suspect some of it is wasted. Anyone who has said "I should really check what I'm paying for" and never found the time.</p>
+    <section class="offer">
+      <p class="amt">$49</p>
+      <p>One payment for the full audit. If I can't find any savings, I'll tell you and refund all of it. You also have 30 days to ask for a refund.</p>
+      <a class="btn-cta btn-big" href="https://buy.stripe.com/aFabJ3a8ObZ24Dx0z3cwg03" data-audit-buy="offer">Get my audit: $49</a>
+      <p class="under">Secure checkout by Stripe. Want to ask something first? <a class="txt" href="mailto:daniel@subastian.us?subject=Question%20about%20the%20%2449%20audit">Email me</a> or <button type="button" class="copy-addr" data-copy="daniel@subastian.us">copy daniel@subastian.us</button>.</p>
     </section>
 
-    <section>
-      <h2>About me</h2>
-      <p>I'm Daniel Padilla, founder of Subastian, LLC in Denver, Colorado. I'm building tools that help people stop paying for software they forgot about, and I do every audit myself. I'll never claim results I haven't delivered.</p>
+    <section class="me">
+      <img src="/audit-service/daniel.jpg" width="112" height="112" alt="Daniel Padilla, founder of Subastian" loading="lazy">
+      <div>
+        <h2 class="h2b">Who does the work</h2>
+        <p>I'm Daniel Padilla, founder of Subastian in Denver, Colorado. I use AI to help sort your list. Then I check every line myself before your report goes out.</p>
+      </div>
     </section>
 
-    <section>
-      <h2>Questions</h2>
-      <p><strong>Do you need access to my accounts?</strong> No. You send me a list. Never send passwords, card numbers or login codes. If a statement helps, hide everything except the vendor names and amounts.</p>
-      <p><strong>What if you can't find any savings?</strong> Then I'll tell you honestly and refund you in full.</p>
-      <p><strong>Can you cancel things for me?</strong> No. I show you what to cancel and give you scripts to do it fast. You stay in control.</p>
-      <p><strong>Is this financial, legal or tax advice?</strong> No. It's an organized review of your own subscription data. Savings figures are estimates, not guarantees.</p>
-      <p><strong>Is my information private?</strong> I use your list only to prepare your report and don't share it. See the <a href="/privacy/">Privacy Policy</a>.</p>
-      <p><strong>Refunds?</strong> Full refund within 30 days of payment. See the <a href="/refund-policy/">Refund policy</a>.</p>
-    </section>
-
-    <section class="final" id="request">
-      <h2>Ready to see what you're overpaying for?</h2>
-      <p>Request your audit. It takes about two minutes, and there's no payment until we agree on what's included.</p>
-      <a class="btn-cta" href="mailto:daniel@subastian.us?subject=Audit%20request&body=Hi%20Daniel%2C%0A%0AI%27d%20like%20a%20software%20subscription%20audit.%0A%0AName%3A%0ABusiness%20or%20role%3A%0ARoughly%20how%20many%20tools/subscriptions%20I%20pay%20for%3A%0AMy%20biggest%20concern%20%28cost%2C%20duplicates%2C%20renewals%29%3A%0ABest%20way%20to%20reach%20me%3A%0A%0A%28I%20understand%20I%20will%20never%20be%20asked%20for%20passwords%20or%20card%20numbers.%29">Request my audit</a>
-          <p class="hint">Button not opening your email? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=daniel%40subastian.us&amp;su=Audit%20request&amp;body=Hi%20Daniel%2C%0A%0AI%27d%20like%20a%20software%20subscription%20audit.%0A%0AName%3A%0ABusiness%20or%20role%3A%0ARoughly%20how%20many%20tools/subscriptions%20I%20pay%20for%3A%0AMy%20biggest%20concern%20%28cost%2C%20duplicates%2C%20renewals%29%3A%0ABest%20way%20to%20reach%20me%3A%0A%0A%28I%20understand%20I%20will%20never%20be%20asked%20for%20passwords%20or%20card%20numbers.%29" target="_blank" rel="noopener">Open it in Gmail</a>, or <button type="button" class="copy-addr" data-copy="daniel@subastian.us">copy daniel@subastian.us</button> and send me a short note.</p>
-      <p class="hint">Prefer a cheaper do-it-yourself option? Try the <a href="https://subastian.gumroad.com/l/subscription-audit-kit?wanted=true" data-kit-buy="audit-service">Subscription Audit Kit ($9)</a>.</p>
+    <section class="qa">
+      <h2 class="h2b">Questions</h2>
+      <details><summary>Do you need my logins?</summary><p>No. Never send passwords, card numbers or login codes. If you send a statement, hide everything except vendor names and amounts.</p></details>
+      <details><summary>What if you don't find any savings?</summary><p>I'll tell you honestly and refund you in full.</p></details>
+      <details><summary>Will you cancel things for me?</summary><p>No. You stay in control. I show you what to cancel and give you scripts to do it fast.</p></details>
+      <details><summary>Is my list private?</summary><p>I use it only to prepare your report, with help from AI software. I don't sell it. See the <a href="/privacy/">Privacy Policy</a>.</p></details>
+      <details><summary>Is this financial, legal or tax advice?</summary><p>No. It's a review of your own subscription list. Savings are estimates, not guarantees.</p></details>
+      <details><summary>Can I do it myself?</summary><p>Yes. The <a href="https://subastian.gumroad.com/l/subscription-audit-kit?wanted=true" data-kit-buy="audit-service">$9 Subscription Audit Kit</a> is a spreadsheet that does the same math on your own list.</p></details>
     </section>
   </div>
 </main>
@@ -229,7 +265,22 @@
   </div>
 </footer>
 
+<div class="sticky-buy hidden" id="stickyBuy"><a class="btn-cta" href="https://buy.stripe.com/aFabJ3a8ObZ24Dx0z3cwg03" data-audit-buy="sticky">Get my audit: $49</a></div>
+
 <script>
+document.querySelectorAll('a[data-audit-buy]').forEach(function(a){
+  a.addEventListener('click', function(){ if (window.subTrack) subTrack('audit_checkout_click', { price: 49, position: a.getAttribute('data-audit-buy'), page: location.pathname }); });
+});
+// Phone buy bar: shows only while none of the page's own buy buttons are on screen.
+(function(){
+  var bar = document.getElementById('stickyBuy'), seen = new Set();
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    bar.classList.toggle('hidden', seen.size > 0);
+  });
+  document.querySelectorAll('main a[data-audit-buy]').forEach(function(a){ io.observe(a); });
+})();
 document.querySelectorAll('.copy-addr').forEach(function(b){
   b.addEventListener('click', function(){
     var t = b.getAttribute('data-copy'), label = b.textContent;

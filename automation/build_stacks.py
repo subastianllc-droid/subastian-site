@@ -279,7 +279,7 @@ HEAD = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://lmsqueezy.com https://assets.lemonsqueezy.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://yhasuhzqykikacwezwyu.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://script.google.com https://script.googleusercontent.com https://lmsqueezy.com https://*.lemonsqueezy.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://cdn.promotekit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://yhasuhzqykikacwezwyu.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://script.google.com https://script.googleusercontent.com https://promotekit.com https://*.promotekit.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -302,7 +302,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>{css}</style>
 <script src="/ph.js" defer></script>
-<script src="/aff.js" defer></script>
+<script async src="https://cdn.promotekit.com/pk.js" data-promotekit="58ac86a9-1df0-4f84-9607-582ccb715f29"></script>
 <script src="/roster.js" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>

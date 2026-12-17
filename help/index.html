@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://cdn.promotekit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://yhasuhzqykikacwezwyu.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://script.google.com https://script.googleusercontent.com https://promotekit.com https://*.promotekit.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: Subscription Tracking Questions Answered | Subastian</title>
+<meta name="description" content="Answers about Subastian's subscription tracker: Niche Stacks, Purchase Guard, Neglect Radar, renewal alerts, statement import, pricing, refunds and privacy.">
+<link rel="canonical" href="https://subastian.us/help/">
+<meta property="og:title" content="Subastian Help">
+<meta property="og:description" content="How Niche Stacks, Purchase Guard, Neglect Radar and renewal alerts work, plus pricing, refunds and privacy.">
+<meta property="og:url" content="https://subastian.us/help/">
+<meta property="og:image" content="https://subastian.us/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/emblem.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    --bg:#F8F7FC; --bg-band:#F1EDFA; --surface:#FFFFFF; --ink:#15132A;
+    --ink-soft:#5C5678; --ink-faint:#7A7399; --line:#E2DCF2;
+    --accent:#6D28D9; --accent-strong:#54169E; --accent-tint:#ECE3FB; --accent-fill:#6D28D9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B0A14; --bg-band:#131024; --surface:#18142C; --ink:#F2EFFA;
+      --ink-soft:#B4ADCF; --ink-faint:#8F88AE; --line:#2B2745;
+      --accent:#B296F5; --accent-strong:#D2C0FA; --accent-tint:#241D3E; --accent-fill:#7C4DEB;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B0A14; --bg-band:#131024; --surface:#18142C; --ink:#F2EFFA;
+    --ink-soft:#B4ADCF; --ink-faint:#8F88AE; --line:#2B2745;
+    --accent:#B296F5; --accent-strong:#D2C0FA; --accent-tint:#241D3E; --accent-fill:#7C4DEB;
+  }
+  *{box-sizing:border-box;}
+  html{color-scheme:light dark;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);}
+  h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif; color:var(--ink); line-height:1.2; text-wrap:balance;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
+  .wrap{max-width:720px; margin:0 auto; padding:0 24px;}
+  header.topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1040px; margin:0 auto; padding:22px 24px;}
+  .brand{font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:8px;}
+  .brand img{width:24px; height:24px; object-fit:contain;}
+  .brand span span{color:var(--accent);}
+  .nav{display:flex; align-items:center; gap:18px;}
+  .nav a{font-size:15.5px; font-weight:600; text-decoration:none; color:var(--ink-soft); white-space:nowrap;}
+  .nav a:hover{color:var(--accent);}
+  .nav .nav-cta{background:var(--accent-fill); color:#fff; padding:9px 16px; border-radius:8px;}
+  .nav .nav-cta:hover{color:#fff;}
+  main{padding:8px 0 72px;}
+  .crumbs{font-size:15.5px; color:var(--ink-faint); margin:8px 0 18px;}
+  .crumbs a{color:var(--ink-soft); text-decoration:none;} .crumbs a:hover{color:var(--accent);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 10px;}
+  h1{font-size:clamp(28px,4.4vw,40px); font-weight:800; letter-spacing:-.02em; margin:0;}
+  .meta{color:var(--ink-faint); font-size:15.5px; margin:12px 0 0;}
+  .lede{font-size:18px; color:var(--ink-soft); margin:22px 0 0;}
+  .tldr{margin:26px 0 0; padding:18px 20px; border-left:3px solid var(--accent); background:var(--accent-tint); border-radius:0 10px 10px 0;}
+  .tldr b{display:block; font-size:14.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-strong); margin-bottom:6px;}
+  .tldr ul{margin:0; padding-left:20px; color:var(--ink-soft); font-size:16.5px;} .tldr li{margin:4px 0;}
+  article h2{font-size:24px; margin:40px 0 10px;}
+  article h3{font-size:18px; margin:26px 0 6px;}
+  article p{margin:0 0 16px; color:var(--ink-soft); font-size:16.5px;}
+  article ul, article ol{margin:0 0 18px; padding-left:22px; color:var(--ink-soft); font-size:16.5px;}
+  article li{margin:6px 0;}
+  article strong{color:var(--ink);}
+  .tablewrap{overflow-x:auto; margin:6px 0 18px; border:1px solid var(--line); border-radius:12px; background:var(--surface);}
+  table{width:100%; border-collapse:collapse; font-size:16.5px; min-width:480px;}
+  th,td{text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); color:var(--ink-soft); vertical-align:top;}
+  th{color:var(--ink); font-weight:600; font-size:15.5px; background:var(--bg-band);}
+  tr:last-child td{border-bottom:0;}
+  td.num, th.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .caption{font-size:15.5px; color:var(--ink-faint); margin:-8px 0 18px;}
+  code{font-family:'IBM Plex Mono',monospace; font-size:.9em; background:var(--bg-band); padding:2px 6px; border-radius:5px; color:var(--ink);}
+  .callout{margin:22px 0; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--surface);}
+  .callout p{margin:0; font-size:17px;}
+  .cta{margin:34px 0; padding:24px; border:1px solid var(--accent); border-radius:16px; background:var(--surface);}
+  .cta h2{font-size:21px; margin:0 0 8px;} .cta p{margin:0 0 14px; font-size:17px;}
+  .cta-kicker{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 6px !important;}
+  .btn{display:inline-block; background:var(--accent-fill); color:#fff; text-decoration:none; font-weight:600; font-size:16.5px; border-radius:8px; padding:12px 18px;}
+  .btn:hover{filter:brightness(1.08);}
+  .btn.ghost{background:transparent; color:var(--accent); border:1px solid var(--accent);}
+  .btn.ghost:hover{background:var(--accent-tint); filter:none;}
+  .related{margin-top:44px; padding-top:22px; border-top:1px solid var(--line);}
+  .related h2{font-size:18px; margin:0 0 10px;}
+  .related ul{list-style:none; padding:0; margin:0;} .related li{margin:8px 0;} .related a{font-weight:600;}
+  .guide-list{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:14px;}
+  .guide-list li{margin:0;}
+  .guide-card{display:block; text-decoration:none; padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:var(--surface);}
+  .guide-card:hover{border-color:var(--accent);}
+  .guide-card h2{font-size:19px; margin:0 0 6px; color:var(--ink);} .guide-card p{margin:0; font-size:16.5px; color:var(--ink-soft);}
+  .guide-card .rt{display:block; margin-top:8px; font-size:15px; color:var(--ink-faint);}
+  footer{border-top:1px solid var(--line); margin-top:30px; padding:28px 0 40px;}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; font-size:15.5px; color:var(--ink-faint);}
+  .foot-row a{color:var(--ink-soft); text-decoration:none; font-weight:600;} .foot-row a:hover{color:var(--accent);}
+  @media (max-width:560px){ .wrap{padding:0 16px;} header.topbar{padding:16px;} .nav{gap:12px;} .nav .hide-sm{display:none;} article h2{font-size:22px;} .lede{font-size:17px;} }
+
+  .ask{margin:28px 0 0; border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:20px;}
+  .ask[hidden]{display:none;}
+  .ask h2{font-size:21px; margin:0;}
+  .ask .hint{margin:4px 0 0; font-size:15.5px; color:var(--ink-soft);}
+  .log{margin:16px 0 0; display:grid; gap:12px; max-height:440px; overflow-y:auto;}
+  .log:empty{display:none;}
+  .msg{max-width:88%; padding:11px 15px; border-radius:14px; font-size:16.5px; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere;}
+  .msg.you{justify-self:end; background:var(--accent-fill); color:#fff;}
+  .msg.sub{justify-self:start; background:var(--bg-band); color:var(--ink);}
+  .msg .go{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; white-space:normal;}
+  .msg .go a{font-weight:600;}
+  .starters{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0;}
+  .starters button{border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); font:600 15px/1.3 Inter,sans-serif; border-radius:999px; padding:10px 15px; cursor:pointer; text-align:left;}
+  .starters button:hover{border-color:var(--accent); color:var(--accent);}
+  .askform{display:flex; gap:10px; margin:16px 0 0;}
+  .askform input{flex:1; min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font:16.5px Inter,sans-serif; padding:12px 14px;}
+  .askform button{border:0; border-radius:10px; background:var(--accent-fill); color:#fff; font:600 16px Inter,sans-serif; padding:12px 20px; cursor:pointer;}
+  .askform button:disabled{opacity:.5; cursor:default;}
+  .fine{margin:12px 0 0; font-size:14.5px; line-height:1.5; color:var(--ink-faint);}
+  .jump{display:flex; flex-wrap:wrap; gap:8px 18px; margin:30px 0 0; font-size:15.5px;}
+  .jump a{font-weight:600; text-decoration:none;}
+  .jump a:hover{text-decoration:underline;}
+  .faq section{scroll-margin-top:16px;}
+  .faq h2{font-size:22px; margin:36px 0 6px;}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq summary{cursor:pointer; padding:14px 28px 14px 0; font-weight:600; font-size:17px; line-height:1.4; position:relative; list-style:none;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+"; position:absolute; right:4px; top:12px; font-size:20px; color:var(--accent);}
+  .faq details[open] summary::after{content:"\2212";}
+  .faq details p{margin:0 0 16px; color:var(--ink-soft); font-size:16.5px;}
+  @media (max-width:560px){ .ask{padding:16px;} .msg{max-width:94%;} .askform button{padding:12px 16px;} }
+</style>
+<script src="/ph.js" defer></script>
+<script async src="https://cdn.promotekit.com/pk.js" data-promotekit="58ac86a9-1df0-4f84-9607-582ccb715f29"></script>
+<script src="/roster.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Subastian?", "acceptedAnswer": {"@type": "Answer", "text": "Subastian is subscription management software for solo operators, small agencies, freelancers and small IT teams. It keeps every tool you pay for in one list and does four main jobs: Niche Stacks (which tools your kind of work needs), Purchase Guard (a duplicate check before you add a tool), Neglect Radar (flags tools you've stopped using) and renewal alerts (emails before you're charged)."}}, {"@type": "Question", "name": "Is Subastian available now?", "acceptedAnswer": {"@type": "Answer", "text": "Not to the public yet. The app is in a private early build, and there's no launch date. You can use the free Leak Test, the free waste calculator, the $9 Audit Kit and the $49 done-for-you audit today."}}, {"@type": "Question", "name": "Who runs Subastian?", "acceptedAnswer": {"@type": "Answer", "text": "Daniel Padilla, the founder of Subastian, LLC in Denver, Colorado. You can email him at daniel@subastian.us."}}, {"@type": "Question", "name": "Can Subastian cancel a subscription for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. You cancel with the company that charges you. Subastian shows you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list."}}, {"@type": "Question", "name": "What are Niche Stacks?", "acceptedAnswer": {"@type": "Answer", "text": "A Niche Stack is a list of the tools one kind of work usually needs, what each costs, and which ones do the same job. There are five: Affiliate Marketing, SEO Agency, YouTube Automation, Podcast Production and Social Media Agency."}}, {"@type": "Question", "name": "How do Niche Stacks work in the app?", "acceptedAnswer": {"@type": "Answer", "text": "Pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime."}}, {"@type": "Question", "name": "What does \"same job, try one at a time\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "Some tools in a stack do the same job, like Ahrefs and Semrush. Subastian lines them up so you try one, decide, and move to the next only if you need to. Tools with a free trial come first. Once you keep one, it stops suggesting the others."}}, {"@type": "Question", "name": "What is a lean stack?", "acceptedAnswer": {"@type": "Answer", "text": "The lowest-cost version of that stack that still covers each job, using free plans where they're enough. It's a starting point, not a rule."}}, {"@type": "Question", "name": "Are the stack prices up to date?", "acceptedAnswer": {"@type": "Answer", "text": "They were checked by hand on each company's own pricing page on October 19, 2026. Companies change prices, so check the page before you buy. No tool pays to be listed, and the stacks have no affiliate links."}}, {"@type": "Question", "name": "What if my kind of work isn't one of the five?", "acceptedAnswer": {"@type": "Answer", "text": "You can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added."}}, {"@type": "Question", "name": "What is Purchase Guard?", "acceptedAnswer": {"@type": "Answer", "text": "It's a check that runs when you add a tool to Subastian. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay."}}, {"@type": "Question", "name": "Does Purchase Guard block me from buying something?", "acceptedAnswer": {"@type": "Answer", "text": "No. It can't see or stop a purchase on another website. It works when you enter a tool in Subastian, so check there before you buy. You always choose: Don't add, or Add anyway."}}, {"@type": "Question", "name": "Why did Purchase Guard warn me about a tool I don't have twice?", "acceptedAnswer": {"@type": "Answer", "text": "It also warns about tools in the same category, because they may do the same job. If you need both, choose Add anyway. Tools in the Other category aren't compared by category, since they're often unrelated."}}, {"@type": "Question", "name": "Does Purchase Guard catch different plan names?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It ignores words like Pro, Business, Team and AI, so \"Canva\" and \"Canva Pro\" count as the same tool. It also catches small typos in longer names."}}, {"@type": "Question", "name": "What happens with a tool I paused or cancelled before?", "acceptedAnswer": {"@type": "Answer", "text": "If you have the same tool paused, Subastian offers to resume it instead of adding a second one. If you cancelled it before, you get a note so you can remember why."}}, {"@type": "Question", "name": "What is Neglect Radar?", "acceptedAnswer": {"@type": "Answer", "text": "It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an \"Unused 30+ days\" label."}}, {"@type": "Question", "name": "How does Subastian know when I last used a tool?", "acceptedAnswer": {"@type": "Answer", "text": "From you. Press \"Used today\" on a tool, or enter the date you last used it. Subastian doesn't watch your computer or connect to your other accounts. If you've never entered a date, it counts from the day you added the tool."}}, {"@type": "Question", "name": "A tool is flagged as unused, but I use it. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Press \"Used today\" next to it on your dashboard and the flag goes away."}}, {"@type": "Question", "name": "When does Subastian send renewal alerts?", "acceptedAnswer": {"@type": "Answer", "text": "Five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end."}}, {"@type": "Question", "name": "Will I get a lot of emails?", "acceptedAnswer": {"@type": "Answer", "text": "No more than one alert email a day. Everything due that day is listed in the same email. It's sent after 8am in your time zone."}}, {"@type": "Question", "name": "I didn't get a renewal alert. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Check four things: the tool has a renewal date or trial end date, its status is Active or Free trial, Email alerts is switched on in your dashboard, and the email isn't in spam or Promotions. If all four are fine, email daniel@subastian.us."}}, {"@type": "Question", "name": "How do I turn alerts off?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Email alerts switch on your dashboard, or the \"Turn off alerts\" link in any alert email."}}, {"@type": "Question", "name": "Can I get alerts by text message?", "acceptedAnswer": {"@type": "Answer", "text": "No. Alerts are sent by email only."}}, {"@type": "Question", "name": "Do I have to update renewal dates myself?", "acceptedAnswer": {"@type": "Answer", "text": "No. After an active tool's renewal date passes, Subastian moves it forward by a month or a year, based on how it bills. It doesn't check with the company, so correct the date if your billing day changes."}}, {"@type": "Question", "name": "How do I add my subscriptions?", "acceptedAnswer": {"@type": "Answer", "text": "Two ways. Import a card or bank statement as a CSV file, or press \"+ Add subscription\" and type one in. As you type, Subastian suggests common tool names and fills in the category."}}, {"@type": "Question", "name": "How does statement import work?", "acceptedAnswer": {"@type": "Answer", "text": "Download a CSV of 3 to 12 months of transactions from your bank or card and choose it on the Import page. Subastian finds charges that repeat about every month or year at a steady price. You tick the ones to keep. The file is read in your browser and never uploaded."}}, {"@type": "Question", "name": "Why did the import miss a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "A subscription usually needs to appear at least twice at a similar price. Usage-based tools, yearly plans and new subscriptions can be missed. Try a longer date range, look for rows marked \"Seen once\", or add it by hand."}}, {"@type": "Question", "name": "Does Subastian connect to my bank?", "acceptedAnswer": {"@type": "Answer", "text": "No. There's no bank login or bank connection. You either type tools in or import a CSV file yourself."}}, {"@type": "Question", "name": "How do I track a free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Press \"+ Track a trial\" and enter the date it ends. You'll see how many days are left and get reminders. When you decide, press \"Keep it\" or \"I cancelled it\". Cancel with the company first; the button only updates your list."}}, {"@type": "Question", "name": "How do I enter a yearly plan?", "acceptedAnswer": {"@type": "Answer", "text": "Choose yearly billing and enter the yearly price. Subastian shows it as a monthly cost by dividing by 12."}}, {"@type": "Question", "name": "Can I track ChatGPT, Claude and other AI tools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month."}}, {"@type": "Question", "name": "Can I export my list?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press \"Export CSV\" on your dashboard to download everything you track."}}, {"@type": "Question", "name": "What does Possible overlap mean?", "acceptedAnswer": {"@type": "Answer", "text": "You have two or more active or trial tools in the same category. It doesn't mean one is wasted. It's a prompt to check whether you need them all."}}, {"@type": "Question", "name": "How much will Subastian cost?", "acceptedAnswer": {"@type": "Answer", "text": "Planned launch pricing is $49 a month for Starter, $99 for Conductor Pro and $299 for Agency Maestro. No plan is on sale yet, and nothing bills today."}}, {"@type": "Question", "name": "What's the difference between the plans?", "acceptedAnswer": {"@type": "Answer", "text": "Starter is planned for solo operators with one stack. Conductor Pro is planned for small teams with many tools, with unlimited stacks and team seats. Agency Maestro is planned for agencies managing software for clients, with up to 20 client accounts, white-label reports and API access. These are plans for launch, and some of these features aren't built yet."}}, {"@type": "Question", "name": "Will there be a free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each plan is planned to start with a 14-day free trial. A card is needed to start it. Cancel before it ends and you're not charged."}}, {"@type": "Question", "name": "Can I lock in the launch price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Join the free Founding Roster before launch. On launch day you'll get a private checkout link, and the rate stays the same for as long as you stay subscribed. If you cancel and come back later, the price at that time applies."}}, {"@type": "Question", "name": "What's in the $9 Audit Kit?", "acceptedAnswer": {"@type": "Answer", "text": "A spreadsheet for Excel or Google Sheets and a short guide. List what you pay for and it totals your monthly and yearly cost and flags overlapping tools, subscriptions idle for 14 or more days, and renewals in the next 30 days. It takes about 15 minutes. It's one payment, not a subscription."}}, {"@type": "Question", "name": "I bought the Audit Kit. Where is it?", "acceptedAnswer": {"@type": "Answer", "text": "Gumroad shows the files right after checkout and emails you a receipt with the link. Check spam for an email from Gumroad. If you can't find it, email daniel@subastian.us from the address you used to buy."}}, {"@type": "Question", "name": "What's the $49 done-for-you audit?", "acceptedAnswer": {"@type": "Answer", "text": "You send a list of up to 30 tools. Within 3 business days of getting your list, Daniel sends back an audit spreadsheet, a one-page savings summary and a renewal calendar. If it finds no savings, you get a full refund."}}, {"@type": "Question", "name": "What do I need to send for the audit?", "acceptedAnswer": {"@type": "Answer", "text": "Each tool's name, price, how often it bills, its renewal date and when you last used it. A spreadsheet, screenshot or pasted list works. Never send passwords, login codes, or card or bank numbers."}}, {"@type": "Question", "name": "Should I get the kit or the audit?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the $9 kit if you're happy to fill in a spreadsheet yourself. Choose the $49 audit if you'd rather have it done for you."}}, {"@type": "Question", "name": "What is the Founding Roster?", "acceptedAnswer": {"@type": "Answer", "text": "It's the free waitlist. You get launch updates, early access information, the Free Trial Tracker, the Cancel & Refund Scripts, and the launch rate on any plan. No card, and it doesn't sign you up for a plan."}}, {"@type": "Question", "name": "What is the Leak Test?", "acceptedAnswer": {"@type": "Answer", "text": "A free 60-second quiz with 8 questions. It gives you a score and a first fix on screen, with no signup. The dollar figures are estimates based on your answers, not measurements of your accounts."}}, {"@type": "Question", "name": "How do I get the Audit Kit free?", "acceptedAnswer": {"@type": "Answer", "text": "Share your roster link. When 3 people join through it, the Audit Kit is emailed to you free. Your link is on the welcome page and in your welcome email."}}, {"@type": "Question", "name": "I joined but didn't get an email.", "acceptedAnswer": {"@type": "Answer", "text": "It usually arrives within a few minutes from daniel@subastian.us. Check Promotions and spam. If it isn't there, email daniel@subastian.us."}}, {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Audit Kit and the done-for-you audit can be refunded in full within 30 days of payment, no questions asked. When monthly plans open, your first payment can be refunded within 60 days, once per customer."}}, {"@type": "Question", "name": "How do I ask for a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Email daniel@subastian.us from the address you used to buy, or reply to your receipt. The money goes back to your original payment method and can take 5 to 10 business days to appear."}}, {"@type": "Question", "name": "How will I cancel a Subastian plan?", "acceptedAnswer": {"@type": "Answer", "text": "Once plans open, you can cancel anytime from Billing in your account. You keep access until the end of the period you've paid for."}}, {"@type": "Question", "name": "Can I get a refund from another company through Subastian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Subastian can't refund or dispute another company's charge. Contact that company. The free Cancel & Refund Scripts can help with the wording."}}, {"@type": "Question", "name": "Is my subscription data private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Other customers can't see your list. Subastian doesn't sell your data or share your list with the companies you subscribe to."}}, {"@type": "Question", "name": "What happens to what I type to Ask Subastian?", "acceptedAnswer": {"@type": "Answer", "text": "Ask Subastian is an AI assistant. Your question is sent to Anthropic, the company behind the AI, to write the answer. If you're signed in, a summary of your tracked tools goes with it. We keep questions and answers for up to 90 days to improve our answers. Don't type passwords or card numbers."}}, {"@type": "Question", "name": "How do I delete my data?", "acceptedAnswer": {"@type": "Answer", "text": "Email daniel@subastian.us from your account email. It's deleted within 30 days of a verified request, except records that have to be kept for tax or legal reasons."}}, {"@type": "Question", "name": "What do partners earn?", "acceptedAnswer": {"@type": "Answer", "text": "The planned offer is 40% of every payment from customers you refer, for as long as they stay subscribed. Nothing is paid before launch, and earnings aren't guaranteed."}}, {"@type": "Question", "name": "When do partners get paid?", "acceptedAnswer": {"@type": "Answer", "text": "The payout schedule, minimum and payment method will be in the final partner terms, sent to approved partners before launch."}}, {"@type": "Question", "name": "How do I become a partner?", "acceptedAnswer": {"@type": "Answer", "text": "Apply free at subastian.us/partners. Most applications are approved right away, and your Partner Launch Kit arrives by email."}}, {"@type": "Question", "name": "How do I reach a person?", "acceptedAnswer": {"@type": "Answer", "text": "Email daniel@subastian.us. Daniel reads every email."}}, {"@type": "Question", "name": "I can't sign in to the app.", "acceptedAnswer": {"@type": "Answer", "text": "The app is in a private early build and isn't open to the public yet. If you already have an account, choose \"Email me a sign-in link instead\" on the sign-in page and check spam for the email. Still stuck? Email daniel@subastian.us."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Subastian home"><img src="/emblem.png" alt="" width="24" height="24"><span>SUBA<span>STIAN</span></span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="/guides/" class="hide-sm">Guides</a>
+    <a href="/audit-kit/" class="hide-sm">Audit Kit</a>
+    <a href="/leak-test/?src=help" class="nav-cta">Free Leak Test</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <h1>How can we help?</h1>
+    <p class="lede">Find out how Subastian works, what you can use today, and how billing, refunds and privacy are handled.</p>
+
+    <section class="ask" id="ask" aria-labelledby="ask-h" hidden>
+      <h2 id="ask-h">Ask Subastian</h2>
+      <p class="hint">Our AI assistant. He answers from the same information as this page.</p>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="starters" id="starters">
+        <button type="button">How does Purchase Guard work?</button>
+        <button type="button">Which tools does a podcast need?</button>
+        <button type="button">What can I use today?</button>
+      </div>
+      <form class="askform" id="askform">
+        <input id="q" type="text" maxlength="1000" placeholder="Type your question" aria-label="Your question" autocomplete="off" required>
+        <button type="submit">Ask</button>
+      </form>
+      <p class="fine">AI can make mistakes. Don't share passwords or card numbers. See how we handle questions in our <a href="/privacy/#ask-subastian">Privacy Policy</a>.</p>
+    </section>
+
+    <nav class="jump" aria-label="Help topics"><a href="#status">About Subastian</a> <a href="#niche">Niche Stacks</a> <a href="#guard">Purchase Guard</a> <a href="#neglect">Neglect Radar</a> <a href="#alerts">Renewal alerts</a> <a href="#tracking">Tracking and importing subscriptions</a> <a href="#plans">Plans and billing</a> <a href="#kit">The $9 Audit Kit and $49 audit</a> <a href="#roster">Founding Roster and Leak Test</a> <a href="#refunds">Refunds and cancelling</a> <a href="#privacy">Privacy and security</a> <a href="#partners">Partner program</a> <a href="#contact">Getting help</a></nav>
+    <div class="faq">
+<section id="status"><h2>About Subastian</h2>
+<details><summary>What is Subastian?</summary><p>Subastian is subscription management software for solo operators, small agencies, freelancers and small IT teams. It keeps every tool you pay for in one list and does four main jobs: Niche Stacks (which tools your kind of work needs), Purchase Guard (a duplicate check before you add a tool), Neglect Radar (flags tools you've stopped using) and renewal alerts (emails before you're charged).</p></details>
+<details><summary>Is Subastian available now?</summary><p>Not to the public yet. The app is in a private early build, and there's no launch date. You can use the free Leak Test, the free waste calculator, the $9 Audit Kit and the $49 done-for-you audit today.</p></details>
+<details><summary>Who runs Subastian?</summary><p>Daniel Padilla, the founder of Subastian, LLC in Denver, Colorado. You can email him at <a href="mailto:daniel@subastian.us">daniel@subastian.us</a>.</p></details>
+<details><summary>Can Subastian cancel a subscription for me?</summary><p>No. You cancel with the company that charges you. Subastian shows you what to cancel and when, and the free Cancel &amp; Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list.</p></details>
+</section>
+<section id="niche"><h2>Niche Stacks</h2>
+<details><summary>What are Niche Stacks?</summary><p>A Niche Stack is a list of the tools one kind of work usually needs, what each costs, and which ones do the same job. There are five: Affiliate Marketing, SEO Agency, YouTube Automation, Podcast Production and Social Media Agency.</p></details>
+<details><summary>How do Niche Stacks work in the app?</summary><p>Pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime.</p></details>
+<details><summary>What does "same job, try one at a time" mean?</summary><p>Some tools in a stack do the same job, like Ahrefs and Semrush. Subastian lines them up so you try one, decide, and move to the next only if you need to. Tools with a free trial come first. Once you keep one, it stops suggesting the others.</p></details>
+<details><summary>What is a lean stack?</summary><p>The lowest-cost version of that stack that still covers each job, using free plans where they're enough. It's a starting point, not a rule.</p></details>
+<details><summary>Are the stack prices up to date?</summary><p>They were checked by hand on each company's own pricing page on October 19, 2026. Companies change prices, so check the page before you buy. No tool pays to be listed, and the stacks have no affiliate links.</p></details>
+<details><summary>What if my kind of work isn't one of the five?</summary><p>You can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a> and say which niche you'd like added.</p></details>
+</section>
+<section id="guard"><h2>Purchase Guard</h2>
+<details><summary>What is Purchase Guard?</summary><p>It's a check that runs when you add a tool to Subastian. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay.</p></details>
+<details><summary>Does Purchase Guard block me from buying something?</summary><p>No. It can't see or stop a purchase on another website. It works when you enter a tool in Subastian, so check there before you buy. You always choose: Don't add, or Add anyway.</p></details>
+<details><summary>Why did Purchase Guard warn me about a tool I don't have twice?</summary><p>It also warns about tools in the same category, because they may do the same job. If you need both, choose Add anyway. Tools in the Other category aren't compared by category, since they're often unrelated.</p></details>
+<details><summary>Does Purchase Guard catch different plan names?</summary><p>Yes. It ignores words like Pro, Business, Team and AI, so "Canva" and "Canva Pro" count as the same tool. It also catches small typos in longer names.</p></details>
+<details><summary>What happens with a tool I paused or cancelled before?</summary><p>If you have the same tool paused, Subastian offers to resume it instead of adding a second one. If you cancelled it before, you get a note so you can remember why.</p></details>
+</section>
+<section id="neglect"><h2>Neglect Radar</h2>
+<details><summary>What is Neglect Radar?</summary><p>It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an "Unused 30+ days" label.</p></details>
+<details><summary>How does Subastian know when I last used a tool?</summary><p>From you. Press "Used today" on a tool, or enter the date you last used it. Subastian doesn't watch your computer or connect to your other accounts. If you've never entered a date, it counts from the day you added the tool.</p></details>
+<details><summary>A tool is flagged as unused, but I use it. What do I do?</summary><p>Press "Used today" next to it on your dashboard and the flag goes away.</p></details>
+</section>
+<section id="alerts"><h2>Renewal alerts</h2>
+<details><summary>When does Subastian send renewal alerts?</summary><p>Five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end.</p></details>
+<details><summary>Will I get a lot of emails?</summary><p>No more than one alert email a day. Everything due that day is listed in the same email. It's sent after 8am in your time zone.</p></details>
+<details><summary>I didn't get a renewal alert. Why?</summary><p>Check four things: the tool has a renewal date or trial end date, its status is Active or Free trial, Email alerts is switched on in your dashboard, and the email isn't in spam or Promotions. If all four are fine, email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a>.</p></details>
+<details><summary>How do I turn alerts off?</summary><p>Use the Email alerts switch on your dashboard, or the "Turn off alerts" link in any alert email.</p></details>
+<details><summary>Can I get alerts by text message?</summary><p>No. Alerts are sent by email only.</p></details>
+<details><summary>Do I have to update renewal dates myself?</summary><p>No. After an active tool's renewal date passes, Subastian moves it forward by a month or a year, based on how it bills. It doesn't check with the company, so correct the date if your billing day changes.</p></details>
+</section>
+<section id="tracking"><h2>Tracking and importing subscriptions</h2>
+<details><summary>How do I add my subscriptions?</summary><p>Two ways. Import a card or bank statement as a CSV file, or press "+ Add subscription" and type one in. As you type, Subastian suggests common tool names and fills in the category.</p></details>
+<details><summary>How does statement import work?</summary><p>Download a CSV of 3 to 12 months of transactions from your bank or card and choose it on the Import page. Subastian finds charges that repeat about every month or year at a steady price. You tick the ones to keep. The file is read in your browser and never uploaded.</p></details>
+<details><summary>Why did the import miss a subscription?</summary><p>A subscription usually needs to appear at least twice at a similar price. Usage-based tools, yearly plans and new subscriptions can be missed. Try a longer date range, look for rows marked "Seen once", or add it by hand.</p></details>
+<details><summary>Does Subastian connect to my bank?</summary><p>No. There's no bank login or bank connection. You either type tools in or import a CSV file yourself.</p></details>
+<details><summary>How do I track a free trial?</summary><p>Press "+ Track a trial" and enter the date it ends. You'll see how many days are left and get reminders. When you decide, press "Keep it" or "I cancelled it". Cancel with the company first; the button only updates your list.</p></details>
+<details><summary>How do I enter a yearly plan?</summary><p>Choose yearly billing and enter the yearly price. Subastian shows it as a monthly cost by dividing by 12.</p></details>
+<details><summary>Can I track ChatGPT, Claude and other AI tools?</summary><p>Yes, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month.</p></details>
+<details><summary>Can I export my list?</summary><p>Yes. Press "Export CSV" on your dashboard to download everything you track.</p></details>
+<details><summary>What does Possible overlap mean?</summary><p>You have two or more active or trial tools in the same category. It doesn't mean one is wasted. It's a prompt to check whether you need them all.</p></details>
+</section>
+<section id="plans"><h2>Plans and billing</h2>
+<details><summary>How much will Subastian cost?</summary><p>Planned launch pricing is $49 a month for Starter, $99 for Conductor Pro and $299 for Agency Maestro. No plan is on sale yet, and nothing bills today.</p></details>
+<details><summary>What's the difference between the plans?</summary><p>Starter is planned for solo operators with one stack. Conductor Pro is planned for small teams with many tools, with unlimited stacks and team seats. Agency Maestro is planned for agencies managing software for clients, with up to 20 client accounts, white-label reports and API access. These are plans for launch, and some of these features aren't built yet.</p></details>
+<details><summary>Will there be a free trial?</summary><p>Yes. Each plan is planned to start with a 14-day free trial. A card is needed to start it. Cancel before it ends and you're not charged.</p></details>
+<details><summary>Can I lock in the launch price?</summary><p>Yes. Join the free Founding Roster before launch. On launch day you'll get a private checkout link, and the rate stays the same for as long as you stay subscribed. If you cancel and come back later, the price at that time applies.</p></details>
+</section>
+<section id="kit"><h2>The $9 Audit Kit and $49 audit</h2>
+<details><summary>What's in the $9 Audit Kit?</summary><p>A spreadsheet for Excel or Google Sheets and a short guide. List what you pay for and it totals your monthly and yearly cost and flags overlapping tools, subscriptions idle for 14 or more days, and renewals in the next 30 days. It takes about 15 minutes. It's one payment, not a subscription.</p></details>
+<details><summary>I bought the Audit Kit. Where is it?</summary><p>Gumroad shows the files right after checkout and emails you a receipt with the link. Check spam for an email from Gumroad. If you can't find it, email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a> from the address you used to buy.</p></details>
+<details><summary>What's the $49 done-for-you audit?</summary><p>You send a list of up to 30 tools. Within 3 business days of getting your list, Daniel sends back an audit spreadsheet, a one-page savings summary and a renewal calendar. If it finds no savings, you get a full refund.</p></details>
+<details><summary>What do I need to send for the audit?</summary><p>Each tool's name, price, how often it bills, its renewal date and when you last used it. A spreadsheet, screenshot or pasted list works. Never send passwords, login codes, or card or bank numbers.</p></details>
+<details><summary>Should I get the kit or the audit?</summary><p>Choose the $9 kit if you're happy to fill in a spreadsheet yourself. Choose the $49 audit if you'd rather have it done for you.</p></details>
+</section>
+<section id="roster"><h2>Founding Roster and Leak Test</h2>
+<details><summary>What is the Founding Roster?</summary><p>It's the free waitlist. You get launch updates, early access information, the Free Trial Tracker, the Cancel &amp; Refund Scripts, and the launch rate on any plan. No card, and it doesn't sign you up for a plan.</p></details>
+<details><summary>What is the Leak Test?</summary><p>A free 60-second quiz with 8 questions. It gives you a score and a first fix on screen, with no signup. The dollar figures are estimates based on your answers, not measurements of your accounts.</p></details>
+<details><summary>How do I get the Audit Kit free?</summary><p>Share your roster link. When 3 people join through it, the Audit Kit is emailed to you free. Your link is on the welcome page and in your welcome email.</p></details>
+<details><summary>I joined but didn't get an email.</summary><p>It usually arrives within a few minutes from <a href="mailto:daniel@subastian.us">daniel@subastian.us</a>. Check Promotions and spam. If it isn't there, email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a>.</p></details>
+</section>
+<section id="refunds"><h2>Refunds and cancelling</h2>
+<details><summary>Can I get a refund?</summary><p>Yes. The Audit Kit and the done-for-you audit can be refunded in full within 30 days of payment, no questions asked. When monthly plans open, your first payment can be refunded within 60 days, once per customer.</p></details>
+<details><summary>How do I ask for a refund?</summary><p>Email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a> from the address you used to buy, or reply to your receipt. The money goes back to your original payment method and can take 5 to 10 business days to appear.</p></details>
+<details><summary>How will I cancel a Subastian plan?</summary><p>Once plans open, you can cancel anytime from Billing in your account. You keep access until the end of the period you've paid for.</p></details>
+<details><summary>Can I get a refund from another company through Subastian?</summary><p>No. Subastian can't refund or dispute another company's charge. Contact that company. The free Cancel &amp; Refund Scripts can help with the wording.</p></details>
+</section>
+<section id="privacy"><h2>Privacy and security</h2>
+<details><summary>Is my subscription data private?</summary><p>Yes. Other customers can't see your list. Subastian doesn't sell your data or share your list with the companies you subscribe to.</p></details>
+<details><summary>What happens to what I type to Ask Subastian?</summary><p>Ask Subastian is an AI assistant. Your question is sent to Anthropic, the company behind the AI, to write the answer. If you're signed in, a summary of your tracked tools goes with it. We keep questions and answers for up to 90 days to improve our answers. Don't type passwords or card numbers.</p></details>
+<details><summary>How do I delete my data?</summary><p>Email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a> from your account email. It's deleted within 30 days of a verified request, except records that have to be kept for tax or legal reasons.</p></details>
+</section>
+<section id="partners"><h2>Partner program</h2>
+<details><summary>What do partners earn?</summary><p>The planned offer is 40% of every payment from customers you refer, for as long as they stay subscribed. Nothing is paid before launch, and earnings aren't guaranteed.</p></details>
+<details><summary>When do partners get paid?</summary><p>The payout schedule, minimum and payment method will be in the final partner terms, sent to approved partners before launch.</p></details>
+<details><summary>How do I become a partner?</summary><p>Apply free at <a href="/partners/">subastian.us/partners</a>. Most applications are approved right away, and your Partner Launch Kit arrives by email.</p></details>
+</section>
+<section id="contact"><h2>Getting help</h2>
+<details><summary>How do I reach a person?</summary><p>Email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a>. Daniel reads every email.</p></details>
+<details><summary>I can't sign in to the app.</summary><p>The app is in a private early build and isn't open to the public yet. If you already have an account, choose "Email me a sign-in link instead" on the sign-in page and check spam for the email. Still stuck? Email <a href="mailto:daniel@subastian.us">daniel@subastian.us</a>.</p></details>
+</section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>Subastian, LLC &middot; Denver, CO</div>
+      <div><a href="/guides/">Guides</a> &middot; <a href="/stacks/">Tool stacks</a> &middot; <a href="/audit-kit/">Audit Kit</a> &middot; <a href="/partners/">Partners</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/refund-policy/">Refunds</a></div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var URL_ = 'https://yhasuhzqykikacwezwyu.supabase.co/functions/v1/ask-subastian';
+  var EMAIL = 'daniel@subastian.us';
+  var LINKS = {
+    'leak-test':['Take the free Leak Test','/leak-test/?src=ask'], 'audit-kit':['See the $9 Audit Kit','/audit-kit/?src=ask'],
+    'audit-service':['See the $49 audit','/audit-service/?src=ask'], roster:['Join the free roster','/#waitlist'],
+    pricing:['See planned pricing','/#pricing'], stacks:['See the tool stacks','/stacks/'], partners:['Partner program','/partners/'],
+    refunds:['Refund policy','/refund-policy/'], privacy:['Privacy Policy','/privacy/'], bonus:['Get the free tools','/bonus/']
+  };
+  var ERR = {
+    limit: 'You’ve asked a lot of questions in a short time. Please try again in an hour, or email ' + EMAIL + '.',
+    other: 'I can’t answer right now. The answers below may help, or email ' + EMAIL + '.'
+  };
+  var box = document.getElementById('ask'), log = document.getElementById('log'), form = document.getElementById('askform');
+  var input = document.getElementById('q'), btn = form.querySelector('button'), starters = document.getElementById('starters');
+  var turns = [], busy = false;
+  // Show the assistant only when it's switched on, so the page never offers a chat that can't answer.
+  fetch(URL_).then(function(r){ return r.json(); }).then(function(d){ box.hidden = d.on !== true; }).catch(function(){});
+
+  function add(who, text){
+    var d = document.createElement('div');
+    d.className = 'msg ' + who; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function links(el, key, human, q){
+    var row = document.createElement('div'); row.className = 'go';
+    function a(label, href){ var x = document.createElement('a'); x.textContent = label; x.href = href; row.appendChild(x); }
+    if (LINKS[key]) a(LINKS[key][0], LINKS[key][1]);
+    if (human) a('Email Daniel', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Question about Subastian') + '&body=' + encodeURIComponent(q));
+    if (row.children.length) el.appendChild(row);
+  }
+  function ask(q){
+    q = q.trim(); if (!q || busy) return;
+    busy = true; btn.disabled = true; starters.hidden = true; starters.style.display = 'none';
+    add('you', q); input.value = '';
+    var wait = add('sub', 'Looking that up…');
+    var next = turns.concat([{ role:'user', content:q }]);
+    fetch(URL_, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ messages: next.slice(-11) }) })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'other'); return d; }); })
+      .then(function(d){
+        wait.textContent = d.answer; links(wait, d.link, d.human, q);
+        turns = next.concat([{ role:'assistant', content:d.answer }]);
+        if (window.subTrack) subTrack('help_ask', { human: !!d.human, link: d.link || null });
+      })
+      .catch(function(e){ wait.textContent = e.message === 'limit' ? ERR.limit : ERR.other; links(wait, null, true, q); })
+      .then(function(){ busy = false; btn.disabled = false; log.scrollTop = log.scrollHeight; input.focus(); });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); });
+  starters.addEventListener('click', function(e){ if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+})();
+</script>
+</body>
+</html>

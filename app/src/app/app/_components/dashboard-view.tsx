@@ -80,6 +80,7 @@ export function DashboardView({
                 {PLAN_LABEL[planTier] ?? planTier}
               </span>
             )}
+            <a href="/app/ask" className="rounded-lg px-2 py-1.5 font-medium text-ink-soft hover:text-ink">Ask</a>
             <a href="/app/billing" className="rounded-lg px-2 py-1.5 font-medium text-ink-soft hover:text-ink">Billing</a>
             <form action={signOut}>
               <button className="rounded-lg px-2 py-1.5 font-medium text-ink-soft hover:text-ink">Sign out</button>

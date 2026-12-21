@@ -2,6 +2,19 @@
 // Rules: no invented numbers, no countdown pressure, nothing we can't deliver.
 
 export const SITE = "https://subastian.us";
+/** $49 done-for-you audit: Stripe payment link (redirects to /audit-service/thanks/ after paying). */
+export const AUDIT_CHECKOUT = "https://buy.stripe.com/aFabJ3a8ObZ24Dx0z3cwg03";
+const AUDIT_WHY = "you bought the Subastian done-for-you subscription audit";
+const AUDIT_ASK = [
+  "Reply to this email with your list. For each tool, one line is enough:",
+  "- Name of the tool",
+  "- Price and billing cycle (monthly or yearly)",
+  "- Next renewal date, if you know it",
+  "- When you or your team last used it",
+  "",
+  "A copied list, a spreadsheet or a screenshot of your card statement all work. Up to 30 tools.",
+  "Never send passwords, login codes or full card numbers. I don't need them.",
+];
 /** $9 Audit Kit: straight to Gumroad checkout (?wanted=true skips the product page). */
 export const KIT_CHECKOUT = "https://subastian.gumroad.com/l/subscription-audit-kit?wanted=true";
 
@@ -9,10 +22,13 @@ export type Kind =
   | "roster_welcome"
   | "roster_day2"
   | "roster_day5"
+  | "roster_day9"
   | "partner_kit"
   | "kit_followup"
   | "referral_reward"
-  | "broadcast";
+  | "broadcast"
+  | "audit_intake"
+  | "audit_reminder";
 
 /** Optional clickable video thumbnail shown right after the greeting (emails can't play video inline). */
 export type MailVideo = { href: string; img: string; alt: string; caption: string };
@@ -45,6 +61,8 @@ export type Ctx = {
   kitBuyer?: boolean;
   referralKitUrl?: string | null;
   broadcast?: { subject: string; body: string } | null;
+  /** Approved partner's tracked link code (affiliate_links.code), for the Partner Kit email. */
+  partnerCode?: string | null;
 };
 
 const ROSTER_WHY = "you joined the Subastian founding roster at subastian.us";
@@ -249,6 +267,70 @@ export function buildEmail(kind: Kind, c: Ctx): Mail {
         ],
       };
 
+    case "roster_day9":
+      return {
+        subject: "Want me to just do the audit for you?",
+        footerWhy: ROSTER_WHY,
+        lines: [
+          hello(c.first),
+          "",
+          "Most people mean to go through their subscriptions and never get to it. If that's you, I can do it for you.",
+          "",
+          "Send me your list of tools and within 3 business days you get back:",
+          "- an audit spreadsheet with overlaps and idle tools flagged",
+          "- a one-page summary of what to cut and what it could save",
+          "- a renewal calendar, so nothing renews by surprise",
+          "- cancel scripts you can copy and send",
+          "",
+          "It's a flat $49, one time, for up to 30 tools. You get a full refund within 30 days, and a full refund if I don't find any savings. You never send passwords or card numbers, just the list.",
+          "",
+          `See what's included: ${SITE}/audit-service/?src=day9email`,
+          `Or go straight to checkout: ${AUDIT_CHECKOUT}`,
+          "",
+          "Not for you right now? No problem. You'll keep getting the build updates either way.",
+          "",
+          ...SIGN,
+        ],
+      };
+
+    case "audit_intake":
+      return {
+        subject: "Your subscription audit: what to send me",
+        footerWhy: AUDIT_WHY,
+        lines: [
+          hello(c.first),
+          "",
+          "Thanks for ordering the done-for-you subscription audit. Here's the one thing I need from you.",
+          "",
+          ...AUDIT_ASK,
+          "",
+          `Instructions and a template: ${SITE}/audit-service/thanks/`,
+          "",
+          "Within 3 business days of getting your list, you'll get your audit spreadsheet, a one-page savings summary, a renewal calendar and cancel scripts. If you'd like the optional 15-minute call to go through it, say so in your reply.",
+          "",
+          "Refunds: full refund within 30 days of payment, and a full refund if I don't find any savings. Just reply to this email.",
+          "",
+          ...SIGN,
+        ],
+      };
+
+    case "audit_reminder":
+      return {
+        subject: "Quick reminder: your audit is waiting on your list",
+        footerWhy: AUDIT_WHY,
+        lines: [
+          hello(c.first),
+          "",
+          "I haven't received your list of tools yet, so your audit hasn't started. The 3 business days start once it arrives.",
+          "",
+          ...AUDIT_ASK,
+          "",
+          "If you already sent it, thank you, and you can ignore this. If you've changed your mind, reply and I'll refund you in full.",
+          "",
+          ...SIGN,
+        ],
+      };
+
     case "kit_followup":
       return {
         subject: "Getting the most out of your Audit Kit",
@@ -296,7 +378,8 @@ export function buildEmail(kind: Kind, c: Ctx): Mail {
         lines: c.broadcast!.body.replaceAll("{{first_greeting}}", hello(c.first)).split("\n"),
       };
 
-    case "partner_kit":
+    case "partner_kit": {
+      const code = c.partnerCode && /^[a-z0-9_-]{3,30}$/i.test(c.partnerCode) ? c.partnerCode : null;
       return {
         subject: "Your Subastian Partner Launch Kit",
         footerWhy: "you applied to the Subastian Founding Partner program at subastian.us",
@@ -314,15 +397,24 @@ export function buildEmail(kind: Kind, c: Ctx): Mail {
           "- No made-up results, user numbers or launch dates.",
           '- No paid search ads on "Subastian".',
           "",
-          `Your link for now: ${SITE}/?ref=YOURNAME (use your name or brand, no spaces). Signups through it are noted as coming from you.`,
+          ...(code
+            ? [
+                "Your personal partner link (it's already active):",
+                `${SITE}/?ref=${code}`,
+                "Every visit and every founding roster signup through it is credited to you. Use it in everything you share.",
+              ]
+            : [
+                "Your personal partner link is on its way. I'll email it to you shortly, so hold off sharing until you have it.",
+              ]),
           "",
-          "At launch you'll get your personal affiliate link by email. That's the one that tracks the planned 40% recurring commission on paid plans, so swap it in everywhere once you have it.",
+          "At launch you'll also get your affiliate link for paid plans. That's the one that tracks the planned 40% recurring commission, so swap it in everywhere once you have it.",
           "",
           "Questions? Just reply. I read every email.",
           "",
           ...SIGN,
         ],
       };
+    }
   }
 }
 
@@ -330,3 +422,5 @@ export function buildEmail(kind: Kind, c: Ctx): Mail {
 export function hasPlaceholder(text: string) {
   return /\[[A-Z][A-Z0-9 _-]{2,}\]/.test(text);
 }
+
+

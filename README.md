@@ -55,6 +55,7 @@ subastian-site/
 ├── leak-test/              Free 60-second Subscription Leak Test (lead magnet: score, estimate, printable plan, roster signup)
 ├── audit-service/          $49 done-for-you audit page (+ audit-service/thanks/: unlisted post-payment page and customer list template)
 ├── stack-audit/            Free subscription waste calculator
+├── help/                   Help page and Ask Subastian chat (built by automation/build_help.py from automation/answers.py)
 ├── partners/               Founding Partner program (+ partners/kit/ promo assets)
 ├── terms/  privacy/  refund-policy/
 ├── ph.js                   Analytics (PostHog, cookie-free)

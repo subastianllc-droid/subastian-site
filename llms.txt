@@ -1,0 +1,27 @@
+# Subastian
+
+> Subastian, LLC (Denver, Colorado) helps small businesses, agencies and affiliate marketers find software and AI subscriptions they pay for but don't use: duplicate tools, unused seats and upcoming renewals. The Subastian subscription management app is in development and not yet on sale.
+
+## Available now
+
+- [Done-for-you subscription audit](https://subastian.us/audit-service/): $49, one payment. Send a list of up to 30 tools (name, price, billing cycle, next renewal date, last used). Within 3 business days of receiving the list, you get an audit spreadsheet, a one-page savings summary and a renewal calendar. No logins or bank access. Full refund if no savings are found; refunds within 30 days.
+- [Subscription Audit Kit](https://subastian.us/audit-kit/): $9 download. A spreadsheet and short guide to audit your own subscriptions. Refunds within 30 days.
+- [Subscription Leak Test](https://subastian.us/leak-test/): free one-minute quiz that estimates what your subscriptions may be wasting.
+- [Founding Roster](https://subastian.us/): free waitlist for early access to the app.
+
+## Not available yet
+
+- The Subastian app (subscription tracking, duplicate-tool warnings, renewal alerts). Planned monthly plans are not on sale, and prices are not final.
+
+## Policies and contact
+
+- [Refund policy](https://subastian.us/refund-policy/)
+- [Privacy policy](https://subastian.us/privacy/)
+- [Terms](https://subastian.us/terms/)
+- Contact: daniel@subastian.us
+
+## Guides
+
+- [All guides](https://subastian.us/guides/)
+- [How to do a subscription audit](https://subastian.us/guides/subscription-audit/)
+- [Find duplicate subscriptions](https://subastian.us/guides/duplicate-subscriptions/)

@@ -1,6 +1,7 @@
 // Subastian email sender (Supabase Edge Function, sends through Resend).
 //
-// POST  (header x-cron-secret)            send every due email in mail.outbox, within the daily cap
+// POST  (header x-cron-secret)            send every due email in mail.outbox, within the daily cap,
+//                                         then any pending owner alerts (mail.owner_alerts)
 // POST  (header x-cron-secret) {test_to}  send one of each email to that address, marked [TEST]
 // GET   ?u=<email>&t=<token>              old-style link: redirects to subastian.us/email-off/ to confirm
 // POST  ?u=<email>&t=<token>              unsubscribes (the confirm page's button, or the mail
@@ -11,6 +12,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "npm:postgres@3.4.5";
 import { buildEmail, cleanReport, hasPlaceholder, type Ctx, type Kind, type Mail } from "./emails.ts";
+import { sendOwnerAlerts } from "./alerts.ts";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 2 });
 const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/email-sender`;
@@ -107,7 +109,24 @@ async function context(r: Row, s: Settings): Promise<Ctx | Skip> {
     referralKitUrl: s.referral_kit_url,
   };
 
+  if (r.kind === "partner_kit") {
+    const [p] = await sql<{ code: string }[]>`
+      select l.code from public.partners p
+      join public.affiliate_links l on l.partner_id = p.id and l.is_active
+      where lower(p.email) = ${r.to_email.toLowerCase()} and p.status = 'approved'
+      order by l.created_at limit 1`;
+    ctx.partnerCode = p?.code ?? null;
+  }
   if (r.kind === "roster_day5" && kitBuyer) return { skip: "already bought the Audit Kit" };
+  if (r.kind === "roster_day9") {
+    const [a] = await sql`select 1 from mail.audit_orders where email = ${r.to_email.toLowerCase()}`;
+    if (a) return { skip: "bought the audit" };
+  }
+  if (r.kind === "audit_reminder") {
+    const [a] = await sql<{ status: string }[]>`
+      select status from mail.audit_orders where email = ${r.to_email.toLowerCase()} order by created_at desc limit 1`;
+    if (!a || a.status !== "paid") return { skip: `audit is ${a?.status ?? "missing"}` };
+  }
   if (r.kind === "referral_reward" && !/^https:\/\//.test(s.referral_kit_url ?? "")) return { skip: "WAIT referral_kit_url not set" };
   if (r.kind === "broadcast") {
     const [b] = await sql<{ subject: string; body: string; approved_at: string | null }[]>`
@@ -150,7 +169,9 @@ async function processQueue(s: Settings) {
   let sent = 0;
   const errors: string[] = [];
   for (const r of rows) {
-    const [unsub] = await sql`select 1 from mail.unsubscribes where email = ${r.to_email.toLowerCase()}`;
+    // Order emails for a paid audit are transactional: they still go to people who left the marketing list.
+    const transactional = r.kind === "audit_intake" || r.kind === "audit_reminder";
+    const [unsub] = transactional ? [] : await sql`select 1 from mail.unsubscribes where email = ${r.to_email.toLowerCase()}`;
     if (unsub) { await sql`update mail.outbox set status = 'skipped', last_error = 'unsubscribed' where id = ${r.id}`; continue; }
     try {
       const ctx = await context(r, s);
@@ -193,9 +214,12 @@ async function sendTests(s: Settings, to: string) {
     ["day2-creator", "roster_day2", { ...base, workType: "creator" }],
     ["day2-other", "roster_day2", base],
     ["day5", "roster_day5", base],
+    ["day9-audit-offer", "roster_day9", base],
+    ["audit-intake", "audit_intake", base],
+    ["audit-reminder", "audit_reminder", base],
     ["kit-followup", "kit_followup", base],
     ["referral-reward", "referral_reward", base],
-    ["partner-kit", "partner_kit", base],
+    ["partner-kit", "partner_kit", { ...base, partnerCode: "example-partner" }],
   ];
   const results: Record<string, string> = {};
   for (const [label, kind, ctx] of cases) {
@@ -218,10 +242,15 @@ Deno.serve(async (req) => {
 
     if (!safeEqual(req.headers.get("x-cron-secret") || "", s.cron_secret)) return new Response("forbidden", { status: 403 });
     const body = await req.json().catch(() => ({}));
-    const result = body?.test_to ? await sendTests(s, String(body.test_to)) : await processQueue(s);
-    return Response.json(result);
+    if (body?.test_to) return Response.json(await sendTests(s, String(body.test_to)));
+    const queue = await processQueue(s);
+    let alerts: unknown;
+    try { alerts = await sendOwnerAlerts(sql, s); }
+    catch (e) { alerts = { error: String(e instanceof Error ? e.message : e).slice(0, 300) }; }
+    return Response.json({ ...queue, alerts });
   } catch (e) {
     console.error(e);
     return new Response("error", { status: 500 });
   }
 });
+

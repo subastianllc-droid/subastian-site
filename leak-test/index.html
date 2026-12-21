@@ -167,7 +167,7 @@
     <section id="intro" class="noprint">
       <p class="eyebrow">Free &middot; 60 seconds &middot; Score shown instantly</p>
       <h1>How much are your subscriptions quietly leaking?</h1>
-      <p class="lead">Answer 8 quick questions. Your Leak Score and the one fix that will save you the most show up right away, with no signup.</p>
+      <p class="lead">Answer 8 quick questions. Your Leak Score and the fix likely to save you the most show up right away, with no signup.</p>
       <ul class="perks">
         <li><strong>Your Leak Score</strong> from 0 to 100, on screen</li>
         <li><strong>Your biggest fix,</strong> on screen</li>
@@ -211,7 +211,7 @@
             <li><strong>Every leak</strong> your answers point to, in order of how much it matters</li>
             <li><strong>A printable 14-day Fix-It Plan</strong> built from those leaks</li>
           </ul>
-          <p>Your score and biggest fix are already above. If you add your email, the full report opens right here and we send you one copy of it. Sending it also adds you to the free Subastian Founding Roster: launch updates and early access information from Daniel. No card, and you can unsubscribe anytime.</p>
+          <p>Your score and biggest fix are already above. If you add your email, the full report opens right here and we email you a copy, usually within a few minutes. Sending it also adds you to the free Subastian Founding Roster: launch updates and early access information from Daniel. No card, and you can unsubscribe anytime.</p>
           <form id="gateForm" novalidate>
             <div class="field"><label for="lt-name">First name</label><input id="lt-name" name="name" type="text" autocomplete="given-name" placeholder="Jordan" required></div>
             <div class="field"><label for="lt-email">Email</label><input id="lt-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
@@ -630,7 +630,7 @@
       }
       $('welcomeLink').hidden = !ok;
       $('planMsg').textContent = ok
-        ? 'You’re on the founding roster, and a copy of this report is on its way to your inbox.'
+        ? 'You’re on the founding roster, and a copy of this report is on its way to your inbox. It usually arrives within a few minutes; check spam if you don\u2019t see it.'
         : 'Your report is below. Your signup may not have gone through, so email ' + FOUNDER + ' and we’ll add you by hand.';
       var h = $('reportHead'); h.scrollIntoView({ block:'start' });
       try { h.focus({ preventScroll:true }); } catch (e2) {}

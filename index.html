@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://lmsqueezy.com https://assets.lemonsqueezy.com https://cdn.promotekit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://yhasuhzqykikacwezwyu.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://script.google.com https://script.googleusercontent.com https://lmsqueezy.com https://*.lemonsqueezy.com https://promotekit.com https://*.promotekit.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com https://cdn.promotekit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://yhasuhzqykikacwezwyu.supabase.co https://us.i.posthog.com https://us-assets.i.posthog.com https://script.google.com https://script.googleusercontent.com https://promotekit.com https://*.promotekit.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -35,8 +35,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="purchase-guard-light.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
-<link rel="preload" as="image" href="purchase-guard-dark.webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="preload" as="image" href="purchase-guard-light.webp?v=2" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="purchase-guard-dark.webp?v=2" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
   :root{
@@ -176,14 +176,6 @@
   section{padding:88px 0;}
   .band-inner{padding-top:88px; padding-bottom:88px;}
   .band{background:var(--bg-band);}
-
-  /* ---- seasonal guide banner (Black Friday 2026; remove after Cyber Monday) ---- */
-  .promo-bar{background:var(--accent-tint); border-bottom:1px solid var(--line);}
-  .promo-bar .wrap{display:flex; align-items:center; justify-content:center; gap:6px 14px; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; text-align:center; font-size:15px; color:var(--ink);}
-  .promo-bar .promo-tag{font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);}
-  .promo-bar a{color:var(--accent); font-weight:600; white-space:nowrap;}
-  .promo-bar[hidden]{display:none;}
-  @media (max-width:760px){ .promo-bar .promo-tag{display:none;} .promo-bar .wrap{font-size:14.5px;} }
 
   /* ---- hero ---- */
   .hero{padding:56px 0 88px;}
@@ -538,7 +530,6 @@
 </style>
 <script src="/ph.js" defer></script>
 <script async src="https://cdn.promotekit.com/pk.js" data-promotekit="58ac86a9-1df0-4f84-9607-582ccb715f29"></script>
-<script src="/aff.js" defer></script>
 <script src="/roster.js" defer></script>
 <script src="/kit-checkout.js" defer></script>
 </head>
@@ -558,16 +549,6 @@
 
 <main id="main">
 
-<div class="promo-bar" role="note" aria-label="Black Friday and Cyber Monday guide" data-section="bf-guide-banner">
-  <div class="wrap">
-    <span class="promo-tag">Black Friday &amp; Cyber Monday</span>
-    <span>Buying an annual SaaS deal this week? Run these 4 checks first.</span>
-    <a href="/guides/black-friday-saas-deals/?src=home-banner">Read the free guide &rarr;</a>
-  </div>
-</div>
-<script>/* hide the seasonal banner after Cyber Monday (Dec 1, 2026, midnight Denver) */
-if (Date.now() >= Date.UTC(2026, 11, 1, 7)) { document.currentScript.previousElementSibling.hidden = true; }</script>
-
 <div class="wrap">
   <section class="hero hero-grid" data-section="hero">
     <div>
@@ -583,8 +564,8 @@ if (Date.now() >= Date.UTC(2026, 11, 1, 7)) { document.currentScript.previousEle
     <figure class="hero-shot">
       <p class="status-note"><span class="build-tag">In development</span> Subastian is in development. Product preview uses sample data.</p>
       <picture>
-        <source srcset="purchase-guard-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="purchase-guard-light.webp" alt="Sample data: an early build of Subastian's Purchase Guard warning while adding Ahrefs Pro. It says Ahrefs is already tracked at $129 a month and Semrush is also in the SEO tools, for $269 a month in total. Buttons: Add anyway, Don't add." width="768" height="1176" fetchpriority="high" decoding="async">
+        <source srcset="purchase-guard-dark.webp?v=2" media="(prefers-color-scheme: dark)">
+        <img src="purchase-guard-light.webp?v=2" alt="Sample data: an early build of Subastian's Purchase Guard warning while adding Ahrefs Pro. It says Ahrefs is already tracked at $129 a month and Semrush is also in the SEO tools, for $269 a month in total. Buttons: Add anyway, Don't add." width="768" height="1176" fetchpriority="high" decoding="async">
       </picture>
       <figcaption>Early build of Purchase Guard flagging a duplicate tool before it's added. The same check covers AI tools. Sample data, not a real account.</figcaption>
     </figure>
@@ -872,7 +853,6 @@ if (Date.now() >= Date.UTC(2026, 11, 1, 7)) { document.currentScript.previousEle
       <a href="#waitlist">Join the founding roster</a>
       <a href="/stack-audit/">Subscription waste calculator</a>
       <a href="https://subastian.gumroad.com/l/subscription-audit-kit?wanted=true" data-kit-buy="home-footer">Subscription Audit Kit — $9</a>
-      <a href="/guides/black-friday-saas-deals/?src=home-footer">Black Friday &amp; Cyber Monday SaaS deals guide</a>
       <a href="/guides/">Guides</a>
       <a href="/stacks/">Tool stack costs by niche</a>
       <a href="/compare/">Subastian vs SpendHound, Cledara, Zylo and Torii</a>

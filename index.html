@@ -1080,29 +1080,14 @@
   var WORK = { 'Affiliate marketer':'affiliate', 'Agency owner':'agency', 'IT / ops team':'it', 'Content creator':'creator' };
 
   /* ------------------------------------------------------------------
-     GoHighLevel integration
+     Signups are saved to Supabase (roster.js -> join_roster), which also
+     sends the welcome email. If Supabase doesn't answer, the form opens an
+     email to the founder so the lead isn't lost.
 
-     Fill in ONE of these to send signups straight into GHL. Until one is
-     set the form keeps its current behaviour and emails the founder, so
-     the page is never broken by leaving this blank.
-
-     webhookUrl — preferred. Keeps this custom form and its styling.
-       In GHL: Automation > Create Workflow > Add New Trigger >
-       Inbound Webhook. Copy the URL it gives you and paste it below, then
-       add a Create/Update Contact action mapping email, firstName,
-       lastName and niche. Note this is a premium trigger on GHL's pricing.
-
-     formId — fallback if the webhook trigger isn't on your plan. Builds
-       the form in GHL instead and swaps this one out for their embed.
-       In GHL: Sites > Forms > Builder, then take the id out of the embed
-       code (the part after /widget/form/).
-
-     Never put a GHL API key or Private Integration Token here. This file
-     is public — anything in it is readable by anyone who views source.
-     The webhook URL is write-only and safe to expose; an API key is not.
+     formId (optional): a GoHighLevel form id. If set, this form is swapped
+     for GHL's hosted embed. Never put an API key here; this file is public.
   ------------------------------------------------------------------ */
   var GHL = {
-    webhookUrl: 'https://script.google.com/macros/s/AKfycbyvksixB6fINYn89dmVtKRozuvALrFP_YH7y_cUv1RdUq6D60qx9Brz3G1VCsQl4kU2/exec',
     formId: ''
   };
 
@@ -1126,32 +1111,8 @@
       + '&body=' + encodeURIComponent(body);
   }
 
-  function postToGHL(payload){
-    // Try a real CORS request first: if GHL answers with the right headers
-    // we get a readable response and can tell a success from a failure.
-    return fetch(GHL.webhookUrl, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(payload)
-    }).then(function(r){
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      return 'cors';
-    }).catch(function(){
-      // Preflight was blocked. Retry opaquely — no-cors allows only simple
-      // content types, so the JSON goes out as text/plain, which webhook
-      // receivers parse anyway. The response is unreadable, so a resolved
-      // promise is the most we can treat as delivered.
-      return fetch(GHL.webhookUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {'Content-Type': 'text/plain;charset=UTF-8'},
-        body: JSON.stringify(payload)
-      }).then(function(){ return 'opaque'; });
-    });
-  }
-
   // Swap the custom form for GHL's hosted embed when only a formId is set.
-  if(!GHL.webhookUrl && GHL.formId && form){
+  if(GHL.formId && form){
     var frame = document.createElement('iframe');
     frame.src = 'https://api.leadconnectorhq.com/widget/form/' + GHL.formId;
     frame.style.cssText = 'width:100%;border:none;border-radius:10px;min-height:520px;';
@@ -1163,11 +1124,11 @@
     form = null;
   }
 
-  // With GHL wired up the form no longer just opens an email — say so.
-  if(GHL.webhookUrl){
+  // Signups are saved to Supabase, so the form no longer just opens an email — say so.
+  (function(){
     var hint = document.querySelector('.submit-hint');
     if(hint) hint.textContent = 'No card, no spam. Unsubscribe anytime.';
-  }
+  })();
 
   if(form){
     var submitting = false;
@@ -1190,8 +1151,6 @@
 
       if(trap){ show('Something went wrong sending that. Email <a href="mailto:' + FOUNDER + '">' + FOUNDER + '</a> and we’ll add you by hand.'); return; }
 
-      if(!GHL.webhookUrl){ mailtoFallback(name, email, niche); return; }
-
       var btn = form.querySelector('.btn-submit');
       var label = btn ? btn.textContent : '';
       submitting = true;
@@ -1199,23 +1158,9 @@
 
       var saved = window.subRoster ? subRoster({ name: name, email: email, role: niche, form: 'home', work_type: WORK[niche] || null }) : Promise.resolve(null);
 
-      var sheet = postToGHL({
-        name: name,
-        firstName: name.split(' ')[0],
-        lastName: name.split(' ').slice(1).join(' '),
-        email: email,
-        niche: niche,
-        planInterest: PLAN,
-        type: 'roster',
-        ref: REF,
-        source: 'subastian.us founding roster',
-        submittedAt: new Date().toISOString()
-      }).then(function(){ return true; }, function(){ return false; });
-
-      Promise.all([saved, sheet]).then(function(res){
-        var code = res[0];
-        if(!code && !res[1]){
-          // Neither Supabase nor the Sheet answered: hand the lead to email rather than lose it.
+      saved.then(function(code){
+        if(!code){
+          // Supabase didn't answer: hand the lead to email rather than lose it.
           mailtoFallback(name, email, niche);
           return;
         }

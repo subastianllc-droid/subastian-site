@@ -225,9 +225,12 @@
         <div class="card kit-card" id="kitNow">
           <p class="tip-label">Use this today</p>
           <h3>Turn this estimate into an exact number</h3>
-          <p>The $9 Subscription Audit Kit is a spreadsheet and short guide. List what you pay for once, and it totals your spend and flags overlapping tools, idle subscriptions and renewals in the next 30 days.</p>
-          <a class="btn-cta js-kit" data-pos="result" data-kit-buy="leaktest-result" href="https://subastian.gumroad.com/l/subscription-audit-kit?wanted=true">Get the Audit Kit &mdash; $9</a>
-          <p class="hint">One-time payment. Instant download. 30-day refund policy.</p>
+          <p>Do it yourself with the $9 Subscription Audit Kit, a spreadsheet and short guide that totals your spend and flags overlapping tools, idle subscriptions and renewals in the next 30 days. Or send me your list and I'll do the audit for you.</p>
+          <div class="actions-row">
+            <a class="btn-cta js-kit" data-pos="result" data-kit-buy="leaktest-result" href="https://subastian.gumroad.com/l/subscription-audit-kit?wanted=true">Get the Audit Kit &mdash; $9</a>
+            <a class="btn-line" id="auditNow" href="/audit-service/?src=leak-test-result">Have me audit it &mdash; $49</a>
+          </div>
+          <p class="hint">Kit: one-time payment, instant download, 30-day refund policy. Audit: report in 3 business days, full refund if I find no savings.</p>
         </div>
 
         <p style="margin-top:22px" id="retakeEarly"><button class="link-btn" type="button" data-retake>Retake the test</button></p>
@@ -694,6 +697,10 @@
     a.addEventListener('click', function(){
       track('leaktest_kit_click', { position:a.getAttribute('data-pos'), score:result ? result.score : null, src:src || null, referral_code:ref || null });
     });
+  });
+
+  $('auditNow').addEventListener('click', function(){
+    track('leaktest_audit_click', { position:'result', score:result ? result.score : null, src:src || null, referral_code:ref || null });
   });
 })();
 </script>

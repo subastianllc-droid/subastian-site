@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{CSP}}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: Subscription Tracking Questions Answered | Subastian</title>
+<meta name="description" content="Answers about Subastian's subscription tracker: Niche Stacks, Purchase Guard, Neglect Radar, renewal alerts, statement import, pricing, refunds and privacy.">
+<link rel="canonical" href="https://subastian.us/help/">
+<meta property="og:title" content="Subastian Help">
+<meta property="og:description" content="How Niche Stacks, Purchase Guard, Neglect Radar and renewal alerts work, plus pricing, refunds and privacy.">
+<meta property="og:url" content="https://subastian.us/help/">
+<meta property="og:image" content="https://subastian.us/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/emblem.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>{{CSS}}
+  .ask{margin:28px 0 0; border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:20px;}
+  .ask[hidden]{display:none;}
+  .ask h2{font-size:21px; margin:0;}
+  .ask .hint{margin:4px 0 0; font-size:15.5px; color:var(--ink-soft);}
+  .log{margin:16px 0 0; display:grid; gap:12px; max-height:440px; overflow-y:auto;}
+  .log:empty{display:none;}
+  .msg{max-width:88%; padding:11px 15px; border-radius:14px; font-size:16.5px; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere;}
+  .msg.you{justify-self:end; background:var(--accent-fill); color:#fff;}
+  .msg.sub{justify-self:start; background:var(--bg-band); color:var(--ink);}
+  .msg .go{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; white-space:normal;}
+  .msg .go a{font-weight:600;}
+  .starters{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0;}
+  .starters button{border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); font:600 15px/1.3 Inter,sans-serif; border-radius:999px; padding:10px 15px; cursor:pointer; text-align:left;}
+  .starters button:hover{border-color:var(--accent); color:var(--accent);}
+  .askform{display:flex; gap:10px; margin:16px 0 0;}
+  .askform input{flex:1; min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font:16.5px Inter,sans-serif; padding:12px 14px;}
+  .askform button{border:0; border-radius:10px; background:var(--accent-fill); color:#fff; font:600 16px Inter,sans-serif; padding:12px 20px; cursor:pointer;}
+  .askform button:disabled{opacity:.5; cursor:default;}
+  .fine{margin:12px 0 0; font-size:14.5px; line-height:1.5; color:var(--ink-faint);}
+  .jump{display:flex; flex-wrap:wrap; gap:8px 18px; margin:30px 0 0; font-size:15.5px;}
+  .jump a{font-weight:600; text-decoration:none;}
+  .jump a:hover{text-decoration:underline;}
+  .faq section{scroll-margin-top:16px;}
+  .faq h2{font-size:22px; margin:36px 0 6px;}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq summary{cursor:pointer; padding:14px 28px 14px 0; font-weight:600; font-size:17px; line-height:1.4; position:relative; list-style:none;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+"; position:absolute; right:4px; top:12px; font-size:20px; color:var(--accent);}
+  .faq details[open] summary::after{content:"\2212";}
+  .faq details p{margin:0 0 16px; color:var(--ink-soft); font-size:16.5px;}
+  @media (max-width:560px){ .ask{padding:16px;} .msg{max-width:94%;} .askform button{padding:12px 16px;} }
+</style>
+<script src="/ph.js" defer></script>
+<script async src="https://cdn.promotekit.com/pk.js" data-promotekit="58ac86a9-1df0-4f84-9607-582ccb715f29"></script>
+<script src="/roster.js" defer></script>
+<script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Subastian home"><img src="/emblem.png" alt="" width="24" height="24"><span>SUBA<span>STIAN</span></span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="/guides/" class="hide-sm">Guides</a>
+    <a href="/audit-kit/" class="hide-sm">Audit Kit</a>
+    <a href="/leak-test/?src=help" class="nav-cta">Free Leak Test</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <h1>How can we help?</h1>
+    <p class="lede">Find out how Subastian works, what you can use today, and how billing, refunds and privacy are handled.</p>
+
+    <section class="ask" id="ask" aria-labelledby="ask-h" hidden>
+      <h2 id="ask-h">Ask Subastian</h2>
+      <p class="hint">Our AI assistant. He answers from the same information as this page.</p>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="starters" id="starters">
+        <button type="button">How does Purchase Guard work?</button>
+        <button type="button">Which tools does a podcast need?</button>
+        <button type="button">What can I use today?</button>
+      </div>
+      <form class="askform" id="askform">
+        <input id="q" type="text" maxlength="1000" placeholder="Type your question" aria-label="Your question" autocomplete="off" required>
+        <button type="submit">Ask</button>
+      </form>
+      <p class="fine">AI can make mistakes. Don't share passwords or card numbers. See how we handle questions in our <a href="/privacy/#ask-subastian">Privacy Policy</a>.</p>
+    </section>
+
+    <nav class="jump" aria-label="Help topics">{{JUMP}}</nav>
+    <div class="faq">
+{{SECTIONS}}    </div>
+  </div>
+</main>
+{{FOOT}}
+<script>
+(function(){
+  var URL_ = 'https://yhasuhzqykikacwezwyu.supabase.co/functions/v1/ask-subastian';
+  var EMAIL = 'daniel@subastian.us';
+  var LINKS = {
+    'leak-test':['Take the free Leak Test','/leak-test/?src=ask'], 'audit-kit':['See the $9 Audit Kit','/audit-kit/?src=ask'],
+    'audit-service':['See the $49 audit','/audit-service/?src=ask'], roster:['Join the free roster','/#waitlist'],
+    pricing:['See planned pricing','/#pricing'], stacks:['See the tool stacks','/stacks/'], partners:['Partner program','/partners/'],
+    refunds:['Refund policy','/refund-policy/'], privacy:['Privacy Policy','/privacy/'], bonus:['Get the free tools','/bonus/']
+  };
+  var ERR = {
+    limit: 'You’ve asked a lot of questions in a short time. Please try again in an hour, or email ' + EMAIL + '.',
+    other: 'I can’t answer right now. The answers below may help, or email ' + EMAIL + '.'
+  };
+  var box = document.getElementById('ask'), log = document.getElementById('log'), form = document.getElementById('askform');
+  var input = document.getElementById('q'), btn = form.querySelector('button'), starters = document.getElementById('starters');
+  var turns = [], busy = false;
+  // Show the assistant only when it's switched on, so the page never offers a chat that can't answer.
+  fetch(URL_).then(function(r){ return r.json(); }).then(function(d){ box.hidden = d.on !== true; }).catch(function(){});
+
+  function add(who, text){
+    var d = document.createElement('div');
+    d.className = 'msg ' + who; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function links(el, key, human, q){
+    var row = document.createElement('div'); row.className = 'go';
+    function a(label, href){ var x = document.createElement('a'); x.textContent = label; x.href = href; row.appendChild(x); }
+    if (LINKS[key]) a(LINKS[key][0], LINKS[key][1]);
+    if (human) a('Email Daniel', 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Question about Subastian') + '&body=' + encodeURIComponent(q));
+    if (row.children.length) el.appendChild(row);
+  }
+  function ask(q){
+    q = q.trim(); if (!q || busy) return;
+    busy = true; btn.disabled = true; starters.hidden = true; starters.style.display = 'none';
+    add('you', q); input.value = '';
+    var wait = add('sub', 'Looking that up…');
+    var next = turns.concat([{ role:'user', content:q }]);
+    fetch(URL_, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ messages: next.slice(-11) }) })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || 'other'); return d; }); })
+      .then(function(d){
+        wait.textContent = d.answer; links(wait, d.link, d.human, q);
+        turns = next.concat([{ role:'assistant', content:d.answer }]);
+        if (window.subTrack) subTrack('help_ask', { human: !!d.human, link: d.link || null });
+      })
+      .catch(function(e){ wait.textContent = e.message === 'limit' ? ERR.limit : ERR.other; links(wait, null, true, q); })
+      .then(function(){ busy = false; btn.disabled = false; log.scrollTop = log.scrollHeight; input.focus(); });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); });
+  starters.addEventListener('click', function(e){ if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+})();
+</script>
+</body>
+</html>

@@ -38,7 +38,11 @@ Deno.serve(async (req) => {
       const s = event.data.object as Stripe.Checkout.Session;
       const link = typeof s.payment_link === "string" ? s.payment_link : s.payment_link?.id;
       if (!link || !AUDIT_PAYMENT_LINKS.has(link)) return json({ ignored: "not the audit payment link" });
-      if (s.payment_status !== "paid") return json({ ignored: `payment_status ${s.payment_status}` });
+      // "no_payment_required" = a 100%-off promo code (the payment link allows promo codes). That buyer
+      // still needs the intake email and an order row, or the audit would never get delivered.
+      if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") {
+        return json({ ignored: `payment_status ${s.payment_status}` });
+      }
       const email = s.customer_details?.email ?? "";
       const pi = typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent?.id ?? null;
       const [{ r }] = await sql<{ r: string }[]>`

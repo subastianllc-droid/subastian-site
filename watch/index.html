@@ -350,17 +350,10 @@
   document.getElementById('endCta').addEventListener('click',function(){ track('vsl_cta_click',{position:'endcard'}); setTimeout(function(){ var n=document.getElementById('wf-name'); if(n) n.focus({preventScroll:true}); },450); });
   document.querySelectorAll('a[data-cta]').forEach(function(a){ a.addEventListener('click',function(){ track('vsl_cta_click',{position:a.getAttribute('data-cta'),watched:started}); }); });
 
-  /* ---------- signup: same Google Sheet webhook as the homepage roster form ---------- */
-  var WEBHOOK='https://script.google.com/macros/s/AKfycbyvksixB6fINYn89dmVtKRozuvALrFP_YH7y_cUv1RdUq6D60qx9Brz3G1VCsQl4kU2/exec';
+  /* ---------- signup: saved to Supabase through roster.js, like the homepage roster form ---------- */
   var FOUNDER='daniel@subastian.us';
   var REF=(function(){ try{ var q=new URLSearchParams(location.search); var r=q.get('ref')||q.get('via')||''; if(r){ r=r.replace(/[^A-Za-z0-9_-]/g,'').slice(0,40); sessionStorage.setItem('sub_ref',r); } return r||sessionStorage.getItem('sub_ref')||''; }catch(e){ return ''; } })();
   var SRC=(function(){ try{ return (new URLSearchParams(location.search).get('src')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40); }catch(e){ return ''; } })();
-
-  function post(payload){
-    return fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); })
-      .catch(function(){ return fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)}); });
-  }
 
   var form=document.getElementById('watchForm'), msg=document.getElementById('wfMsg'), busy=false;
   form.addEventListener('submit',function(e){
@@ -371,13 +364,8 @@
     if(!email||email.indexOf('@')<1||email.indexOf('.')<0){ msg.textContent='Add a valid email address.'; emailEl.focus(); return; }
     if(document.getElementById('wf-hp').value){ msg.innerHTML='Something went wrong. Email <a href="mailto:'+FOUNDER+'">'+FOUNDER+'</a> and we’ll send the tools by hand.'; return; }
     var b=form.querySelector('.btn-submit'); busy=true; b.disabled=true; b.textContent='Sending…';
-    if(window.subRoster) subRoster({name:name,email:email,role:niche,form:'watch'});
-    post({
-      name:name, firstName:name.split(' ')[0], lastName:name.split(' ').slice(1).join(' '),
-      email:email, niche:niche, planInterest:'', type:'roster', ref:REF,
-      source:'subastian.us watch page'+(SRC?' ('+SRC+')':''), leadMagnet:'Free Trial Tracker + Cancel & Refund Scripts',
-      watchedFilm:started, submittedAt:new Date().toISOString()
-    }).then(function(){
+    (window.subRoster ? subRoster({name:name,email:email,role:niche,form:'watch'}) : Promise.resolve(null))
+      .then(function(code){ if(!code) throw new Error('not saved'); }).then(function(){
       track('roster_signup',{form:'watch',niche:niche,watched_film:started,referral_code:REF||null});
       msg.innerHTML='You’re in. Taking you to your downloads… <a href="/bonus/?src=watch">Go now</a>';
       setTimeout(function(){ location.href='/bonus/?src=watch'; },900);

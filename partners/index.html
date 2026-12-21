@@ -404,7 +404,7 @@
             <p>Thanks for raising your hand early. Here's what happens next:</p>
             <ol>
               <li>You'll get an email with next steps.</li>
-              <li>Check your inbox now: your free Partner Launch Kit is on its way (look in spam if you don’t see it).</li>
+              <li>Check your inbox now: your free Partner Launch Kit is on its way (look in your Promotions tab or spam if you don’t see it).</li>
               <li>Get your tracking link now: create your free partner account at <a href="https://subastian.promotekit.com" rel="noopener">subastian.promotekit.com</a>. Use the same email you applied with.</li>
             </ol>
             <p style="margin-top:12px">Meanwhile, try the <a href="/stack-audit/">free subscription waste calculator</a> or <a href="/#waitlist">join the founding roster</a>.</p>
@@ -453,15 +453,6 @@
   // insert new pending applications; it can't read or change any data.
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloYXN1aHpxeWtpa2Fjd2V6d3l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1MTQ5MjUsImV4cCI6MjEwNTA5MDkyNX0.wH1D5ZvlCxnZsLWdPMbg1DLjbrEWQ8z710EHaPepKEE';
   var CONTACT = 'daniel@subastian.us';
-  // Google Apps Script that emails the free Partner Launch Kit.
-  var KIT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbyvksixB6fINYn89dmVtKRozuvALrFP_YH7y_cUv1RdUq6D60qx9Brz3G1VCsQl4kU2/exec';
-  function sendKit(v){
-    try {
-      fetch(KIT_WEBHOOK, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=UTF-8'},
-        body: JSON.stringify({ type:'partner', name:v.name, firstName:v.name.split(' ')[0], email:v.email,
-          channel:v.site, audience:v.type, source:'subastian.us partner program', submittedAt:new Date().toISOString() }) });
-    } catch(e){}
-  }
 
   var $ = function(id){ return document.getElementById(id); };
   var form = $('partnerForm'), err = $('pf-err'), done = $('pf-done'), busy = false;
@@ -515,7 +506,6 @@
       body: JSON.stringify(row)
     }).then(function(r){
       if(!r.ok) throw new Error('HTTP ' + r.status);
-      sendKit(v);
       if(window.subTrack) subTrack('partner_application', { partner_type: v.type, audience_size: parseInt(v.size, 10), channel: v.channel, referral_code: ref || null });
       form.style.display = 'none';
       done.classList.add('show');

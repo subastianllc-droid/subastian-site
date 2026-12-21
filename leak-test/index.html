@@ -327,7 +327,6 @@
 
 <script>
 (function(){
-  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbyvksixB6fINYn89dmVtKRozuvALrFP_YH7y_cUv1RdUq6D60qx9Brz3G1VCsQl4kU2/exec';
   var FOUNDER = 'daniel@subastian.us';
 
   var $ = function(id){ return document.getElementById(id); };
@@ -574,14 +573,6 @@
   }
 
   /* ---- email gate: also joins the founding roster ---- */
-  function send(payload){
-    return fetch(WEBHOOK, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(payload) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); })
-      .catch(function(){
-        return fetch(WEBHOOK, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=UTF-8' }, body:JSON.stringify(payload) });
-      });
-  }
-
   var busy = false;
   $('gateForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -606,19 +597,8 @@
       name: name, email: email, role: NICHE[answers.who], form: 'leak_test',
       work_type: answers.who, leak_report: report
     });
-    var sheet = trap ? Promise.reject(new Error('trap')) : send({
-      name:name, firstName:name.split(' ')[0], lastName:name.split(' ').slice(1).join(' '), email:email,
-      niche:NICHE[answers.who], segment:labels.who, workType:answers.who,
-      source:'subastian.us leak test', affiliateRef:ref, ref:ref, entrySource:src, type:'roster',
-      leakScore:r.score, leakBand:r.band.name, estimatedMonthlyLeak:r.monthly, estimatedAnnualLeak:r.yearly,
-      subscriptionRange:labels.count, monthlySpendRange:labels.spend,
-      unusedAnswer:labels.unused, duplicatesAnswer:labels.dupes, renewalsAnswer:labels.renew,
-      surpriseAnswer:labels.surprise, trackingAnswer:labels.track, willingToPay:wtp,
-      submittedAt:new Date().toISOString()
-    }).then(function(){ return true; }, function(){ return false; });
-
-    Promise.all([saved, sheet]).then(function(res){
-      var code = res[0], ok = !!code || res[1];
+    saved.then(function(code){
+      var ok = !!code;
       if (ok) track('roster_signup', { form:'leak_test', niche:NICHE[answers.who], work_type:answers.who, score:r.score, referral_code:ref || null, src:src || null, has_share_code:!!code });
 
       buildPlan(name.split(' ')[0]);
@@ -633,7 +613,7 @@
       }
       $('welcomeLink').hidden = !ok;
       $('planMsg').textContent = ok
-        ? 'You’re on the founding roster, and a copy of this report is on its way to your inbox. It usually arrives within a few minutes; check spam if you don\u2019t see it.'
+        ? 'You’re on the founding roster, and a copy of this report is on its way to your inbox. It usually arrives within a few minutes; check your Promotions tab or spam if you don\u2019t see it.'
         : 'Your report is below. Your signup may not have gone through, so email ' + FOUNDER + ' and we’ll add you by hand.';
       var h = $('reportHead'); h.scrollIntoView({ block:'start' });
       try { h.focus({ preventScroll:true }); } catch (e2) {}

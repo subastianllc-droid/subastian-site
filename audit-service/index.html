@@ -170,6 +170,56 @@
 <script async src="https://cdn.promotekit.com/pk.js" data-promotekit="58ac86a9-1df0-4f84-9607-582ccb715f29"></script>
 <script src="/roster.js" defer></script>
 <script src="/kit-checkout.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://subastian.us/#organization",
+   "name": "Subastian, LLC",
+   "url": "https://subastian.us/",
+   "email": "daniel@subastian.us",
+   "founder": {
+    "@type": "Person",
+    "name": "Daniel Padilla"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Denver",
+    "addressRegion": "CO",
+    "addressCountry": "US"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://subastian.us/audit-service/#service",
+   "name": "Done-for-You Software Subscription Audit",
+   "serviceType": "Software and AI subscription audit",
+   "description": "Send a list of up to 30 software and AI tools you pay for. Within 3 business days of receiving your list, you get a report on what to cancel, what to keep and what renews next: an audit spreadsheet, a one-page savings summary and a renewal calendar. No logins or bank access needed.",
+   "provider": {
+    "@id": "https://subastian.us/#organization"
+   },
+   "url": "https://subastian.us/audit-service/",
+   "offers": {
+    "@type": "Offer",
+    "price": "49.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://subastian.us/audit-service/",
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "US",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+     "merchantReturnDays": 30,
+     "returnFees": "https://schema.org/FreeReturn",
+     "merchantReturnLink": "https://subastian.us/refund-policy/"
+    }
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 

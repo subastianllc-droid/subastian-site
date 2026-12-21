@@ -870,127 +870,153 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://subastian.us/#organization",
+   "name": "Subastian, LLC",
+   "url": "https://subastian.us/",
+   "logo": "https://subastian.us/emblem.png",
+   "email": "daniel@subastian.us",
+   "founder": {
+    "@type": "Person",
+    "name": "Daniel Padilla"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Denver",
+    "addressRegion": "CO",
+    "addressCountry": "US"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://subastian.us/#website",
+   "url": "https://subastian.us/",
+   "name": "Subastian",
+   "description": "Subscription management software in development for solo operators and small agencies, plus a free Subscription Leak Test and a $9 Subscription Audit Kit available today.",
+   "publisher": {
+    "@id": "https://subastian.us/#organization"
+   },
+   "inLanguage": "en-US"
+  },
+  {
+   "@type": "Product",
+   "@id": "https://subastian.us/#audit-kit",
+   "name": "Subscription Audit Kit",
+   "description": "A spreadsheet and short guide to list your subscriptions, total monthly and annual spend, flag overlapping and idle tools, and review upcoming renewals.",
+   "image": "https://subastian.us/audit-kit/cover-wide.png",
+   "brand": {
+    "@type": "Brand",
+    "name": "Subastian"
+   },
+   "url": "https://subastian.us/audit-kit/",
+   "offers": {
+    "@type": "Offer",
+    "price": "9.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://subastian.gumroad.com/l/subscription-audit-kit"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://subastian.us/#faq",
+   "mainEntity": [
     {
-      "@type": "Organization",
-      "@id": "https://subastian.us/#organization",
-      "name": "Subastian, LLC",
-      "url": "https://subastian.us/",
-      "logo": "https://subastian.us/emblem.png",
-      "email": "daniel@subastian.us",
-      "founder": {
-        "@type": "Person",
-        "name": "Daniel Padilla"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Denver",
-        "addressRegion": "CO",
-        "addressCountry": "US"
-      }
+     "@type": "Question",
+     "name": "Does Subastian track AI tools like ChatGPT, Claude or Copilot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Subastian is being built to track any recurring software charge, AI tools included. Add a tool by hand or import a card or bank statement (CSV), and AI subscriptions sit in the same list as the rest of your stack, with the same overlap flags and renewal reminders. Some AI tools now bill by usage, so their charge can change each month; for those, check the latest statement rather than the list price."
+     }
     },
     {
-      "@type": "WebSite",
-      "@id": "https://subastian.us/#website",
-      "url": "https://subastian.us/",
-      "name": "Subastian",
-      "description": "Subscription management software in development for solo operators and small agencies, plus a free Subscription Leak Test and a $9 Subscription Audit Kit available today.",
-      "publisher": {
-        "@id": "https://subastian.us/#organization"
-      },
-      "inLanguage": "en-US"
+     "@type": "Question",
+     "name": "Is Subastian available now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. Subastian is in active development, and the early build is private. You can't sign in, start a trial or pay for a plan today."
+     }
     },
     {
-      "@type": "Product",
-      "@id": "https://subastian.us/#audit-kit",
-      "name": "Subscription Audit Kit",
-      "description": "A spreadsheet and short guide to list your subscriptions, total monthly and annual spend, flag overlapping and idle tools, and review upcoming renewals.",
-      "image": "https://subastian.us/audit-kit/cover-wide.png",
-      "brand": {
-        "@type": "Brand",
-        "name": "Subastian"
-      },
-      "url": "https://subastian.us/audit-kit/",
-      "offers": {
-        "@type": "Offer",
-        "price": "9.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://subastian.gumroad.com/l/subscription-audit-kit"
-      }
+     "@type": "Question",
+     "name": "What can I use today?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two things. The free Subscription Leak Test gives you a score and your first fix in about a minute. The $9 Subscription Audit Kit is a spreadsheet and short guide for listing what you pay for, totalling your spend, and flagging overlap, idle tools and upcoming renewals."
+     }
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://subastian.us/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does Subastian track AI tools like ChatGPT, Claude or Copilot?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Subastian is being built to track any recurring software charge, AI tools included. Add a tool by hand or import a card or bank statement (CSV), and AI subscriptions sit in the same list as the rest of your stack, with the same overlap flags and renewal reminders. Some AI tools now bill by usage, so their charge can change each month; for those, check the latest statement rather than the list price."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Subastian available now?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not yet. Subastian is in active development, and the early build is private. You can't sign in, start a trial or pay for a plan today."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What can I use today?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Two things. The free Subscription Leak Test gives you a score and your first fix in about a minute. The $9 Subscription Audit Kit is a spreadsheet and short guide for listing what you pay for, totalling your spend, and flagging overlap, idle tools and upcoming renewals."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does the Leak Test require an account or connect to my bank?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. It's 8 multiple-choice questions, and your score and first fix appear on screen without signup. It doesn't read your bank, email or any accounts. Answers are counted anonymously. If you choose to get the full report by email, your answers are saved with your email so the report can be sent."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does joining the roster do, and does it cost anything?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It's free and asks for no card. You get launch updates and early access information from Daniel, the free Trial Tracker and Cancel & Refund Scripts, and a chance to tell us what you need. You can also reserve the launch rate on any planned plan. Joining doesn't buy a subscription, and you can unsubscribe anytime."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the planned prices, and when will billing begin?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Planned launch pricing is $49 a month for Starter, $99 for Conductor Pro and $299 for Agency Maestro. Billing begins only when checkout opens at launch, and there's no launch date yet. At launch, each plan is planned to start with a 14-day free trial (card required) and a 60-day money-back guarantee on the first payment. Roster members keep their reserved rate for as long as they stay subscribed."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who is Subastian for?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Solo operators, affiliate marketers, freelancers, small agencies and small IT or ops teams: anyone carrying more AI and software subscriptions than they can track in their head."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where do the numbers in the Leak Test and calculator come from?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "They're estimates built from the answers you give, plus a simple planning assumption. They are not measurements of your accounts and not industry statistics. We're pre-launch and have no customer data yet, so we don't quote any. The only exact number comes from listing what you actually pay for, which the Audit Kit helps you do."
-          }
-        }
-      ]
+     "@type": "Question",
+     "name": "Does the Leak Test require an account or connect to my bank?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It's 8 multiple-choice questions, and your score and first fix appear on screen without signup. It doesn't read your bank, email or any accounts. Answers are counted anonymously. If you choose to get the full report by email, your answers are saved with your email so the report can be sent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does joining the roster do, and does it cost anything?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's free and asks for no card. You get launch updates and early access information from Daniel, the free Trial Tracker and Cancel & Refund Scripts, and a chance to tell us what you need. You can also reserve the launch rate on any planned plan. Joining doesn't buy a subscription, and you can unsubscribe anytime."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the planned prices, and when will billing begin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Planned launch pricing is $49 a month for Starter, $99 for Conductor Pro and $299 for Agency Maestro. Billing begins only when checkout opens at launch, and there's no launch date yet. At launch, each plan is planned to start with a 14-day free trial (card required) and a 60-day money-back guarantee on the first payment. Roster members keep their reserved rate for as long as they stay subscribed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who is Subastian for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Solo operators, affiliate marketers, freelancers, small agencies and small IT or ops teams: anyone carrying more AI and software subscriptions than they can track in their head."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do the numbers in the Leak Test and calculator come from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They're estimates built from the answers you give, plus a simple planning assumption. They are not measurements of your accounts and not industry statistics. We're pre-launch and have no customer data yet, so we don't quote any. The only exact number comes from listing what you actually pay for, which the Audit Kit helps you do."
+     }
     }
-  ]
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://subastian.us/audit-service/#service",
+   "name": "Done-for-You Software Subscription Audit",
+   "serviceType": "Software and AI subscription audit",
+   "description": "Send a list of up to 30 software and AI tools you pay for. Within 3 business days of receiving your list, you get a report on what to cancel, what to keep and what renews next: an audit spreadsheet, a one-page savings summary and a renewal calendar. No logins or bank access needed.",
+   "provider": {
+    "@id": "https://subastian.us/#organization"
+   },
+   "url": "https://subastian.us/audit-service/",
+   "offers": {
+    "@type": "Offer",
+    "price": "49.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://subastian.us/audit-service/",
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "US",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+     "merchantReturnDays": 30,
+     "returnFees": "https://schema.org/FreeReturn",
+     "merchantReturnLink": "https://subastian.us/refund-policy/"
+    }
+   }
+  }
+ ]
 }
 </script>
 

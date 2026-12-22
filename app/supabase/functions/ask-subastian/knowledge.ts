@@ -13,7 +13,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "status",
     "q": "What is Subastian?",
-    "a": "Subastian is subscription management software for solo operators, small agencies, freelancers and small IT teams. It keeps every tool you pay for in one list and does four main jobs: Niche Stacks (which tools your kind of work needs), Purchase Guard (a duplicate check before you add a tool), Neglect Radar (flags tools you've stopped using) and renewal alerts (emails before you're charged).",
+    "a": "Subastian is subscription management software for solo operators, small agencies, freelancers and small IT teams. It's in a private early build and isn't open to the public yet. It's designed to keep every tool you pay for in one list and do four main jobs: Niche Stacks (which tools your kind of work needs), Purchase Guard (a duplicate check before you add a tool), Neglect Radar (flags tools you've stopped using) and renewal alerts (emails before you're charged).",
     "public": true
   },
   {
@@ -373,7 +373,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "partners",
     "q": "How do I become a partner?",
-    "a": "Apply free at subastian.us/partners. Most applications are approved right away, and your Partner Launch Kit arrives by email.",
+    "a": "Apply free at subastian.us/partners. Once you're approved, your Partner Launch Kit arrives by email.",
     "public": true
   },
   {

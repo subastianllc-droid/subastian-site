@@ -45,8 +45,11 @@ Deno.serve(async (req) => {
       }
       const email = s.customer_details?.email ?? "";
       const pi = typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent?.id ?? null;
+      // customer_details.name is the business when the buyer enters one, so greet them by individual_name.
+      const c = s as unknown as Record<string, { individual_name?: string | null } | null | undefined>;
+      const name = c.collected_information?.individual_name || c.customer_details?.individual_name || s.customer_details?.name || null;
       const [{ r }] = await sql<{ r: string }[]>`
-        select mail.record_audit_order(${s.id}, ${pi}, ${email}, ${s.customer_details?.name ?? null}, ${s.amount_total ?? null}) r`;
+        select mail.record_audit_order(${s.id}, ${pi}, ${email}, ${name}, ${s.amount_total ?? null}) r`;
       return json({ ok: true, result: r });
     }
     if (event.type === "charge.refunded") {

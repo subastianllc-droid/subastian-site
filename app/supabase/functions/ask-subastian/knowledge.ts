@@ -31,7 +31,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "status",
     "q": "Can Subastian cancel a subscription for me?",
-    "a": "No. You cancel with the company that charges you. The Subastian app, now in a private early build, is designed to show you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list.",
+    "a": "No. You cancel with the company that charges you. The Subastian app, now in a private early build, is designed to show you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in the app will only update your own list.",
     "public": true
   },
   {
@@ -43,13 +43,13 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "niche",
     "q": "How do Niche Stacks work in the app?",
-    "a": "In the private early build, you pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime.",
+    "a": "The app is designed to let you pick your kind of work, then compare that stack with the tools you track. It's meant to show how many jobs you've covered, what the lean version costs and what you pay now. You'll be able to switch niches anytime.",
     "public": true
   },
   {
     "topic": "niche",
     "q": "What does \"same job, try one at a time\" mean?",
-    "a": "Some tools in a stack do the same job, like Ahrefs and Semrush. Subastian lines them up so you try one, decide, and move to the next only if you need to. Tools with a free trial come first. Once you keep one, it stops suggesting the others.",
+    "a": "Some tools in a stack do the same job, like Ahrefs and Semrush. The app is designed to line them up so you try one, decide, and move to the next only if you need to. Tools with a free trial will come first. Once you keep one, it will stop suggesting the others.",
     "public": true
   },
   {
@@ -67,7 +67,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "niche",
     "q": "What if my kind of work isn't one of the five?",
-    "a": "In the private early build, you can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added.",
+    "a": "The app is designed to let you track any tool and use Purchase Guard, Neglect Radar and renewal alerts, whatever your niche. You can use the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added.",
     "public": true
   },
   {
@@ -79,31 +79,31 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "guard",
     "q": "What is Purchase Guard?",
-    "a": "It's a check in the Subastian app, which is in a private early build. It runs when you add a tool. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay.",
+    "a": "It's a planned check in the Subastian app, which is in a private early build. It's designed to warn you when you add a tool you already track, one with a nearly identical name, or one in the same category as others you have, and to show what you already pay.",
     "public": true
   },
   {
     "topic": "guard",
     "q": "Does Purchase Guard block me from buying something?",
-    "a": "No. It can't see or stop a purchase on another website. It works when you enter a tool in Subastian, so check there before you buy. You always choose: Don't add, or Add anyway.",
+    "a": "No. It won't see or stop a purchase on another website. It's designed to work when you enter a tool in Subastian, so you'd check there before you buy. The choice will always be yours: Don't add, or Add anyway.",
     "public": true
   },
   {
     "topic": "guard",
     "q": "Why did Purchase Guard warn me about a tool I don't have twice?",
-    "a": "It also warns about tools in the same category, because they may do the same job. If you need both, choose Add anyway. Tools in the Other category aren't compared by category, since they're often unrelated.",
+    "a": "It's also designed to warn you about tools in the same category, because they may do the same job. If you need both, you'll be able to choose Add anyway. Tools in the Other category won't be compared by category, since they're often unrelated.",
     "public": true
   },
   {
     "topic": "guard",
     "q": "Does Purchase Guard catch different plan names?",
-    "a": "Yes. It ignores words like Pro, Business, Team and AI, so \"Canva\" and \"Canva Pro\" count as the same tool. It also catches small typos in longer names.",
+    "a": "It's designed to. It's meant to ignore words like Pro, Business, Team and AI, so \"Canva\" and \"Canva Pro\" would count as the same tool, and to catch small typos in longer names.",
     "public": true
   },
   {
     "topic": "guard",
     "q": "What happens with a tool I paused or cancelled before?",
-    "a": "If you have the same tool paused, Subastian offers to resume it instead of adding a second one. If you cancelled it before, you get a note so you can remember why.",
+    "a": "If you have the same tool paused, the app is designed to offer to resume it instead of adding a second one. If you cancelled it before, it's meant to show a note so you can remember why.",
     "public": true
   },
   {
@@ -115,19 +115,19 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "neglect",
     "q": "What is Neglect Radar?",
-    "a": "It's a feature of the Subastian app, which is in a private early build. It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an \"Unused 30+ days\" label.",
+    "a": "It's a planned feature of the Subastian app, which is in a private early build. It's designed to flag active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal.",
     "public": true
   },
   {
     "topic": "neglect",
     "q": "How does Subastian know when I last used a tool?",
-    "a": "From you. Press \"Used today\" on a tool, or enter the date you last used it. Subastian doesn't watch your computer or connect to your other accounts. If you've never entered a date, it counts from the day you added the tool.",
+    "a": "It will know from you. The app is designed to let you press \"Used today\" on a tool or enter the date you last used it. It won't watch your computer or connect to your other accounts. If you never enter a date, it will count from the day you added the tool.",
     "public": true
   },
   {
     "topic": "neglect",
     "q": "A tool is flagged as unused, but I use it. What do I do?",
-    "a": "Press \"Used today\" next to it on your dashboard and the flag goes away.",
+    "a": "In the app, you'll be able to press \"Used today\" next to the tool to clear the flag.",
     "public": true
   },
   {
@@ -139,91 +139,91 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "alerts",
     "q": "When does Subastian send renewal alerts?",
-    "a": "In the private early build, five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end.",
+    "a": "Alerts are planned for five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials are planned to get the same five reminders before they end.",
     "public": true
   },
   {
     "topic": "alerts",
     "q": "Will I get a lot of emails?",
-    "a": "No more than one alert email a day. Everything due that day is listed in the same email. It's sent after 8am in your time zone.",
+    "a": "The plan is no more than one alert email a day, with everything due that day listed together, sent after 8am in your time zone.",
     "public": true
   },
   {
     "topic": "alerts",
     "q": "I didn't get a renewal alert. Why?",
-    "a": "Check four things: the tool has a renewal date or trial end date, its status is Active or Free trial, Email alerts is switched on in your dashboard, and the email isn't in spam or Promotions. If all four are fine, email daniel@subastian.us.",
+    "a": "Renewal alerts aren't open to the public yet. If you're in the private early build, check four things: the tool has a renewal date or trial end date, its status is Active or Free trial, Email alerts is switched on in your dashboard, and the email isn't in spam or Promotions. If all four are fine, email daniel@subastian.us.",
     "public": true
   },
   {
     "topic": "alerts",
     "q": "How do I turn alerts off?",
-    "a": "Use the Email alerts switch on your dashboard, or the \"Turn off alerts\" link in any alert email.",
+    "a": "You'll be able to use the Email alerts switch on your dashboard, or the \"Turn off alerts\" link in any alert email.",
     "public": true
   },
   {
     "topic": "alerts",
     "q": "Can I get alerts by text message?",
-    "a": "No. Alerts are sent by email only.",
+    "a": "No. Alerts are planned by email only.",
     "public": true
   },
   {
     "topic": "alerts",
     "q": "Do I have to update renewal dates myself?",
-    "a": "No. After an active tool's renewal date passes, Subastian moves it forward by a month or a year, based on how it bills. It doesn't check with the company, so correct the date if your billing day changes.",
+    "a": "You shouldn't have to. After an active tool's renewal date passes, the app is designed to move it forward by a month or a year, based on how it bills. It won't check with the company, so you'd correct the date if your billing day changes.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "How do I add my subscriptions?",
-    "a": "In the private early build, there are two ways. Import a card or bank statement as a CSV file, or press \"+ Add subscription\" and type one in. As you type, Subastian suggests common tool names and fills in the category.",
+    "a": "Two ways are planned: import a card or bank statement as a CSV file, or type a subscription in. As you type, the app is designed to suggest common tool names and fill in the category.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "How does statement import work?",
-    "a": "Download a CSV of 3 to 12 months of transactions from your bank or card and choose it on the Import page. Subastian finds charges that repeat about every month or year at a steady price. You tick the ones to keep. The file is read in your browser and never uploaded.",
+    "a": "You'd download a CSV of 3 to 12 months of transactions from your bank or card and choose it in the app. It's designed to find charges that repeat about every month or year at a steady price, and you'd tick the ones to keep. The file will be read in your browser and never uploaded.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "Why did the import miss a subscription?",
-    "a": "A subscription usually needs to appear at least twice at a similar price. Usage-based tools, yearly plans and new subscriptions can be missed. Try a longer date range, look for rows marked \"Seen once\", or add it by hand.",
+    "a": "Import is designed to look for charges that appear at least twice at a similar price, so usage-based tools, yearly plans and new subscriptions can be missed. If you're in the private early build, try a longer date range, look for rows marked \"Seen once\", or add it by hand.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "Does Subastian connect to my bank?",
-    "a": "No. There's no bank login or bank connection. You either type tools in or import a CSV file yourself.",
+    "a": "No. There's no bank login or bank connection. In the app, you'll either type tools in or import a CSV file yourself.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "How do I track a free trial?",
-    "a": "Press \"+ Track a trial\" and enter the date it ends. You'll see how many days are left and get reminders. When you decide, press \"Keep it\" or \"I cancelled it\". Cancel with the company first; the button only updates your list.",
+    "a": "The app is designed to let you enter the date a trial ends, see how many days are left and get reminders. When you decide, you'd mark it as kept or cancelled. Cancel with the company first, because the app will only update your list. For now, you can use the Free Trial Tracker that comes with the free Founding Roster.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "How do I enter a yearly plan?",
-    "a": "Choose yearly billing and enter the yearly price. Subastian shows it as a monthly cost by dividing by 12.",
+    "a": "You'd choose yearly billing and enter the yearly price. The app is designed to show it as a monthly cost by dividing by 12.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "Can I track ChatGPT, Claude and other AI tools?",
-    "a": "Yes, in the private early build, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month.",
+    "a": "Yes, the app is designed to track any recurring charge. If a tool bills by usage, you'd go by your latest statement, because the amount can change each month.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "Can I export my list?",
-    "a": "Yes. Press \"Export CSV\" on your dashboard to download everything you track.",
+    "a": "Yes, that's planned. The app is designed to let you download everything you track as a CSV file.",
     "public": true
   },
   {
     "topic": "tracking",
     "q": "What does Possible overlap mean?",
-    "a": "You have two or more active or trial tools in the same category. It doesn't mean one is wasted. It's a prompt to check whether you need them all.",
+    "a": "It's a planned label for when you have two or more active or trial tools in the same category. It won't mean one is wasted. It's a prompt to check whether you need them all.",
     "public": true
   },
   {

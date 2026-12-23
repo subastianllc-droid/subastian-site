@@ -34,13 +34,13 @@ A = [
     ("status", "Who runs Subastian?",
      "Daniel Padilla, the founder of Subastian, LLC in Denver, Colorado. You can email him at daniel@subastian.us.", True),
     ("status", "Can Subastian cancel a subscription for me?",
-     "No. You cancel with the company that charges you. Subastian shows you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list.", True),
+     "No. You cancel with the company that charges you. The Subastian app, now in a private early build, is designed to show you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list.", True),
 
     # ---- niche stacks
     ("niche", "What are Niche Stacks?",
      "A Niche Stack is a list of the tools one kind of work usually needs, what each costs, and which ones do the same job. There are five: Affiliate Marketing, SEO Agency, YouTube Automation, Podcast Production and Social Media Agency.", True),
     ("niche", "How do Niche Stacks work in the app?",
-     "Pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime.", True),
+     "In the private early build, you pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime.", True),
     ("niche", "What does \"same job, try one at a time\" mean?",
      "Some tools in a stack do the same job, like Ahrefs and Semrush. Subastian lines them up so you try one, decide, and move to the next only if you need to. Tools with a free trial come first. Once you keep one, it stops suggesting the others.", True),
     ("niche", "What is a lean stack?",
@@ -48,13 +48,13 @@ A = [
     ("niche", "Are the stack prices up to date?",
      "They were checked by hand on each company's own pricing page on October 19, 2026. Companies change prices, so check the page before you buy. No tool pays to be listed, and the stacks have no affiliate links.", True),
     ("niche", "What if my kind of work isn't one of the five?",
-     "You can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added.", True),
+     "In the private early build, you can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added.", True),
     ("niche", "Is a Niche Stack the same as a stack on my dashboard?",
      "No. A Niche Stack is Subastian's suggested list for a kind of work. A stack on your dashboard is a group you make yourself, by client, project or workflow, to see what that group costs.", False),
 
     # ---- purchase guard
     ("guard", "What is Purchase Guard?",
-     "It's a check that runs when you add a tool to Subastian. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay.", True),
+     "It's a check in the Subastian app, which is in a private early build. It runs when you add a tool. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay.", True),
     ("guard", "Does Purchase Guard block me from buying something?",
      "No. It can't see or stop a purchase on another website. It works when you enter a tool in Subastian, so check there before you buy. You always choose: Don't add, or Add anyway.", True),
     ("guard", "Why did Purchase Guard warn me about a tool I don't have twice?",
@@ -68,7 +68,7 @@ A = [
 
     # ---- neglect radar
     ("neglect", "What is Neglect Radar?",
-     "It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an \"Unused 30+ days\" label.", True),
+     "It's a feature of the Subastian app, which is in a private early build. It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an \"Unused 30+ days\" label.", True),
     ("neglect", "How does Subastian know when I last used a tool?",
      "From you. Press \"Used today\" on a tool, or enter the date you last used it. Subastian doesn't watch your computer or connect to your other accounts. If you've never entered a date, it counts from the day you added the tool.", True),
     ("neglect", "A tool is flagged as unused, but I use it. What do I do?",
@@ -78,7 +78,7 @@ A = [
 
     # ---- alerts
     ("alerts", "When does Subastian send renewal alerts?",
-     "Five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end.", True),
+     "In the private early build, five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end.", True),
     ("alerts", "Will I get a lot of emails?",
      "No more than one alert email a day. Everything due that day is listed in the same email. It's sent after 8am in your time zone.", True),
     ("alerts", "I didn't get a renewal alert. Why?",
@@ -92,7 +92,7 @@ A = [
 
     # ---- tracking
     ("tracking", "How do I add my subscriptions?",
-     "Two ways. Import a card or bank statement as a CSV file, or press \"+ Add subscription\" and type one in. As you type, Subastian suggests common tool names and fills in the category.", True),
+     "In the private early build, there are two ways. Import a card or bank statement as a CSV file, or press \"+ Add subscription\" and type one in. As you type, Subastian suggests common tool names and fills in the category.", True),
     ("tracking", "How does statement import work?",
      "Download a CSV of 3 to 12 months of transactions from your bank or card and choose it on the Import page. Subastian finds charges that repeat about every month or year at a steady price. You tick the ones to keep. The file is read in your browser and never uploaded.", True),
     ("tracking", "Why did the import miss a subscription?",
@@ -104,7 +104,7 @@ A = [
     ("tracking", "How do I enter a yearly plan?",
      "Choose yearly billing and enter the yearly price. Subastian shows it as a monthly cost by dividing by 12.", True),
     ("tracking", "Can I track ChatGPT, Claude and other AI tools?",
-     "Yes, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month.", True),
+     "Yes, in the private early build, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month.", True),
     ("tracking", "Can I export my list?",
      "Yes. Press \"Export CSV\" on your dashboard to download everything you track.", True),
     ("tracking", "What does Possible overlap mean?",

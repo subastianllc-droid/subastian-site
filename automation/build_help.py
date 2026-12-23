@@ -48,10 +48,13 @@ def linkify(t):
     t = E(t, quote=False)
     t = t.replace("daniel@subastian.us", '<a href="mailto:daniel@subastian.us">daniel@subastian.us</a>')
     return t.replace("subastian.us/partners", '<a href="/partners/">subastian.us/partners</a>')
+# These topics describe the app itself. AT LAUNCH: empty this set.
+PRIVATE_BUILD = {"niche", "guard", "neglect", "alerts", "tracking"}
+NOTE = '<p class="build-note">These answers describe the app in its private early build. It isn\'t open to the public yet.</p>\n'
 sections = ""
 for key, name in TOPICS:
     items = [(q, a) for t, q, a, p in A if t == key and p]
-    sections += f'<section id="{key}"><h2>{E(name)}</h2>\n' + "\n".join(
+    sections += f'<section id="{key}"><h2>{E(name)}</h2>\n' + (NOTE if key in PRIVATE_BUILD else "") + "\n".join(
         f"<details><summary>{E(q, quote=False)}</summary><p>{linkify(a)}</p></details>" for q, a in items) + "\n</section>\n"
 jump = " ".join(f'<a href="#{k}">{E(n)}</a>' for k, n in TOPICS)
 ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

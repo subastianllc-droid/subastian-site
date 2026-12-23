@@ -31,7 +31,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "status",
     "q": "Can Subastian cancel a subscription for me?",
-    "a": "No. You cancel with the company that charges you. Subastian shows you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list.",
+    "a": "No. You cancel with the company that charges you. The Subastian app, now in a private early build, is designed to show you what to cancel and when, and the free Cancel & Refund Scripts give you wording to send. Marking a tool as cancelled in Subastian only updates your own list.",
     "public": true
   },
   {
@@ -43,7 +43,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "niche",
     "q": "How do Niche Stacks work in the app?",
-    "a": "Pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime.",
+    "a": "In the private early build, you pick your kind of work. Subastian compares that stack with the tools you already track and shows how many jobs you've covered, what the lean version costs, and what you pay now. You can switch niches anytime.",
     "public": true
   },
   {
@@ -67,7 +67,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "niche",
     "q": "What if my kind of work isn't one of the five?",
-    "a": "You can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added.",
+    "a": "In the private early build, you can still track any tool and use Purchase Guard, Neglect Radar and renewal alerts. Pick the closest stack as a guide, or email daniel@subastian.us and say which niche you'd like added.",
     "public": true
   },
   {
@@ -79,7 +79,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "guard",
     "q": "What is Purchase Guard?",
-    "a": "It's a check that runs when you add a tool to Subastian. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay.",
+    "a": "It's a check in the Subastian app, which is in a private early build. It runs when you add a tool. If you already track that tool, one with a nearly identical name, or others in the same category, it warns you before you add it and shows what you already pay.",
     "public": true
   },
   {
@@ -115,7 +115,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "neglect",
     "q": "What is Neglect Radar?",
-    "a": "It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an \"Unused 30+ days\" label.",
+    "a": "It's a feature of the Subastian app, which is in a private early build. It flags active tools you haven't used in more than 30 days, so you can decide to keep, pause or cancel them before the next renewal. In the app, those tools show an \"Unused 30+ days\" label.",
     "public": true
   },
   {
@@ -139,7 +139,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "alerts",
     "q": "When does Subastian send renewal alerts?",
-    "a": "Five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end.",
+    "a": "In the private early build, five times: 30, 7, 3 and 1 day before a renewal, and on the day itself. Free trials get the same five reminders before they end.",
     "public": true
   },
   {
@@ -175,7 +175,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "tracking",
     "q": "How do I add my subscriptions?",
-    "a": "Two ways. Import a card or bank statement as a CSV file, or press \"+ Add subscription\" and type one in. As you type, Subastian suggests common tool names and fills in the category.",
+    "a": "In the private early build, there are two ways. Import a card or bank statement as a CSV file, or press \"+ Add subscription\" and type one in. As you type, Subastian suggests common tool names and fills in the category.",
     "public": true
   },
   {
@@ -211,7 +211,7 @@ export const ANSWERS: Answer[] = [
   {
     "topic": "tracking",
     "q": "Can I track ChatGPT, Claude and other AI tools?",
-    "a": "Yes, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month.",
+    "a": "Yes, in the private early build, any recurring charge works. If a tool bills by usage, go by your latest statement, because the amount can change each month.",
     "public": true
   },
   {

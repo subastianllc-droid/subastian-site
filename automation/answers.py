@@ -28,7 +28,7 @@ TOPICS = [
 A = [
     # ---- status
     ("status", "What is Subastian?",
-     "Subastian is subscription management software for solo operators, small agencies, freelancers and small IT teams. It keeps every tool you pay for in one list and does four main jobs: Niche Stacks (which tools your kind of work needs), Purchase Guard (a duplicate check before you add a tool), Neglect Radar (flags tools you've stopped using) and renewal alerts (emails before you're charged).", True),
+     "Subastian is subscription management software for solo operators, small agencies, freelancers and small IT teams. It's in a private early build and isn't open to the public yet. It's designed to keep every tool you pay for in one list and do four main jobs: Niche Stacks (which tools your kind of work needs), Purchase Guard (a duplicate check before you add a tool), Neglect Radar (flags tools you've stopped using) and renewal alerts (emails before you're charged).", True),
     ("status", "Is Subastian available now?",
      "Not to the public yet. The app is in a private early build, and there's no launch date. You can use the free Leak Test, the free waste calculator, the $9 Audit Kit and the $49 done-for-you audit today.", True),
     ("status", "Who runs Subastian?",
@@ -170,7 +170,7 @@ A = [
     ("partners", "When do partners get paid?",
      "The payout schedule, minimum and payment method will be in the final partner terms, sent to approved partners before launch.", True),
     ("partners", "How do I become a partner?",
-     "Apply free at subastian.us/partners. Most applications are approved right away, and your Partner Launch Kit arrives by email.", True),
+     "Apply free at subastian.us/partners. Once you're approved, your Partner Launch Kit arrives by email.", True),
 
     # ---- contact
     ("contact", "How do I reach a person?",
